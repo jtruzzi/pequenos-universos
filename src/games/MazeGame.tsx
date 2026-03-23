@@ -473,7 +473,7 @@ export function MazeGame({
           <StatCard label="Choques" value={`${bumps}`} icon="💥" />
           <div className="tip-card">
             <strong>Dificultad creciente</strong>
-            <p>Los caminos se vuelven mas finos y mas retorcidos a medida que avanzas.</p>
+            <p>Los caminos se vuelven más finos y más retorcidos a medida que avanzas.</p>
           </div>
         </aside>
       </div>

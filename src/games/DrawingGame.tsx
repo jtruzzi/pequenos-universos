@@ -22,7 +22,7 @@ export function DrawingGame({
 
   const totalLines = strokes.length + (currentStroke ? 1 : 0);
 
-  const guideText = familyMode === "3-5" ? "Hace rayas grandes con el dedo" : "Proba detalles y formas";
+  const guideText = familyMode === "3-5" ? "Hacé rayas grandes con el dedo" : "Probá detalles y formas";
 
   const allStrokes = useMemo(
     () => (currentStroke ? [...strokes, currentStroke] : strokes),
@@ -86,7 +86,7 @@ export function DrawingGame({
     <section className="play-screen drawing-screen">
       <TopBar
         title="Mesa de Dibujo"
-        subtitle="Elegi un color y dibuja con el dedo en la hoja"
+        subtitle="Elegí un color y dibuja con el dedo en la hoja"
         onHome={onHome}
       />
 

@@ -181,7 +181,7 @@ export function CleanGame({
           <StatCard label="Amiguitos limpios" value={`${revealed}`} icon="✨" />
           <div className="tip-card">
             <strong>Qué practica</strong>
-            <p>Movimiento continuo, control del dedo y una meta visual muy facil de entender.</p>
+            <p>Movimiento continuo, control del dedo y una meta visual muy fácil de entender.</p>
           </div>
         </aside>
       </div>

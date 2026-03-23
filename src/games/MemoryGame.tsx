@@ -92,7 +92,7 @@ export function MemoryGame({
     <section className="play-screen memory-screen">
       <TopBar
         title="Parejas del Bosque"
-        subtitle="Un monton de cartas, iconos gigantes y ronda nueva al terminar"
+        subtitle="Un montón de cartas, iconos gigantes y ronda nueva al terminar"
         onHome={onHome}
       />
 

@@ -161,7 +161,7 @@ export function SearchGame({
           <StatCard label="Escenas listas" value={`${completedScenes}`} icon="🌈" />
           <div className="tip-card">
             <strong>Qué practica</strong>
-            <p>Atencion visual, memoria cortita y alegria de encontrar algo por si sola.</p>
+            <p>Atención visual, memoria cortita y alegría de encontrar algo por si sola.</p>
           </div>
         </aside>
       </div>

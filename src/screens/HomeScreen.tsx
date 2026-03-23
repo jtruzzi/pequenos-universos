@@ -25,7 +25,7 @@ export function HomeScreen({
           <h1>Pequenos Universos</h1>
           <p className="hero-text">
             Un playground vivo para tu hija y para las familias amigas. Empezamos con juegos
-            simples, grandes y alegres, y lo vamos haciendo mas rico a medida que crece.
+            simples, grandes y alegres, y lo vamos haciendo más rico a medida que crece.
           </p>
 
           <div className="hero-controls">
@@ -68,9 +68,9 @@ export function HomeScreen({
       <section className="family-dashboard">
         <article className="family-card">
           <p className="eyebrow">Estado de la casita</p>
-          <h2>Una base para anos, no para una tarde.</h2>
+          <h2>Una base para años, no para una tarde.</h2>
           <p>
-            Esta cuenta cuida progreso local, edad sugerida y el ultimo rincón visitado para que el
+            Esta cuenta cuida progreso local, edad sugerida y el último rincón visitado para que el
             mundo siga creciendo sin perder identidad.
           </p>
         </article>
@@ -136,7 +136,7 @@ export function HomeScreen({
           <p className="eyebrow">Base para crecer</p>
           <h2>Esto ya nacio como plataforma, no como demo.</h2>
           <p>
-            Podemos sumar cuentos interactivos, dibujo libre, letras, musica, misiones en grupo y
+            Podemos sumar cuentos interactivos, dibujo libre, letras, música, misiones en grupo y
             perfiles por familia sin rehacer toda la app.
           </p>
         </div>
@@ -148,7 +148,7 @@ export function HomeScreen({
           </article>
           <article>
             <span>🚲</span>
-            <strong>Despues</strong>
+            <strong>Después</strong>
             <p>Historias, logros suaves, amigos y eventos compartidos.</p>
           </article>
           <article>

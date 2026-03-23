@@ -1,0 +1,43 @@
+<h2>Audio Mood per Game</h2>
+<p class="subtitle">For the background music, each game should have its own feel. Which direction resonates?</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Synthesized & Minimal</h3>
+      <p>All audio generated in-browser via Web Audio API. Soft sine waves, gentle plucks, simple melodic loops. Zero asset downloads.</p>
+      <p><strong>Pros:</strong> No loading, tiny bundle, infinite variation. Feels modern and clean.</p>
+      <p><strong>Cons:</strong> Can sound "electronic" — less warm than real instruments. Limited expressiveness.</p>
+      <p style="margin-top:10px;font-size:13px;opacity:0.6;">Think: Toca Boca, Monument Valley</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Prerecorded Loops (MP3/WebM)</h3>
+      <p>Short music loops (8-16 bars) per game, sourced from royalty-free libraries or AI-generated. Real instrument feel.</p>
+      <p><strong>Pros:</strong> Warmer, more musical, professional sound. Feels like a "real" app.</p>
+      <p><strong>Cons:</strong> Asset downloads (~200KB-500KB per track), needs loading strategy, less dynamic.</p>
+      <p style="margin-top:10px;font-size:13px;opacity:0.6;">Think: Sago Mini, Khan Academy Kids</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Hybrid: Synth Effects + Recorded Music</h3>
+      <p>Background music as short prerecorded loops. All interaction sounds (tap, snap, chime, celebrate) synthesized in real-time.</p>
+      <p><strong>Pros:</strong> Best of both — warm music feel plus instant, responsive interaction sounds. Interaction sounds never lag.</p>
+      <p><strong>Cons:</strong> Two audio systems to maintain. Slightly more complexity.</p>
+      <p style="margin-top:10px;font-size:13px;opacity:0.6;">Think: Most polished mobile games use this approach</p>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top:28px;padding:16px 20px;background:linear-gradient(135deg,rgba(129,199,255,0.12),rgba(167,139,250,0.12));border-radius:14px;border:1px solid rgba(129,199,255,0.2);">
+  <p style="margin:0;font-size:14px;color:rgba(255,255,255,0.7);">
+    <strong style="color:rgba(255,255,255,0.9);">My recommendation:</strong> Option C (Hybrid). Synthesized interaction sounds give instant feedback with zero latency — critical for a 4yo who expects cause→effect to be immediate. Background music can be warm recorded loops that set the mood. Two concerns are manageable since the synth module is self-contained.
+  </p>
+</div>

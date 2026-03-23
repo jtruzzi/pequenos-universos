@@ -31,3 +31,15 @@ npm run dev
 ```bash
 npm run build
 ```
+
+## QA iPad
+
+Para probar rapido el shell en un navegador real local con viewport de iPad 10.2" horizontal:
+
+```bash
+npm run dev -- --host 127.0.0.1 --port 4173
+npm run qa:ipad
+```
+
+Eso abre una sesion de `agent-browser`, fija viewport `1080x810` y guarda una captura en
+`dogfood-output/ipad-browser/home-ipad.png`.
