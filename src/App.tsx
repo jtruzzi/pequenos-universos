@@ -11,6 +11,8 @@ import { FeedingGame } from "./games/FeedingGame";
 import { usePersistentState } from "./hooks/usePersistentState";
 import { HomeScreen } from "./screens/HomeScreen";
 import type { PlaygroundId, PlaygroundProgress } from "./types";
+import { AudioProvider } from "./audio/AudioProvider";
+import { useAudio } from "./audio/useAudio";
 
 const initialProgress: PlaygroundProgress = {
   familyMode: "3-5",
@@ -20,6 +22,15 @@ const initialProgress: PlaygroundProgress = {
 };
 
 function App() {
+  return (
+    <AudioProvider>
+      <AppContent />
+    </AudioProvider>
+  );
+}
+
+function AppContent() {
+  const audio = useAudio();
   const [screen, setScreen] = useState<PlaygroundId>("home");
   const [showInstallHint, setShowInstallHint] = usePersistentState(
     "pequenos-universos-install-hint",
@@ -43,6 +54,9 @@ function App() {
   }, [setProgress]);
 
   const openPlayground = (next: PlaygroundId) => {
+    if (next === "home") {
+      audio.stopMusic();
+    }
     setScreen(next);
 
     if (next !== "home") {

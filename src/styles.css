@@ -591,6 +591,18 @@ button {
   align-items: center;
 }
 
+.mute-button {
+  margin-left: auto;
+  font-size: 1.5rem;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.25);
+  transition: background 0.15s;
+}
+.mute-button:active {
+  background: rgba(255, 255, 255, 0.45);
+}
+
 .game-layout {
   display: grid;
   grid-template-columns: 1.35fr 0.65fr;
