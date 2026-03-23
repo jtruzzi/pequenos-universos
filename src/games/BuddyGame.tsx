@@ -1,62 +1,71 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useAudio } from "../audio/useAudio";
 import { StatCard } from "../components/StatCard";
 import { TopBar } from "../components/TopBar";
-import type { FamilyMode } from "../types";
+import { useCelebration } from "../effects/useCelebration";
+import { useSnapDrag } from "../hooks/useSnapDrag";
+import type { FamilyMode, SnapPiece } from "../types";
 
-type BuddyPart = {
-  id: string;
+type BuddyPart = SnapPiece & {
   kind: string;
   emoji: string;
-  x: number;
-  y: number;
-  homeX: number;
-  homeY: number;
-  matched: boolean;
 };
 
-type BuddyTemplate = {
-  kind: string;
-  emoji: string;
-  homeX: number;
-  homeY: number;
-  startX: number;
-  startY: number;
+type BuddyRound = {
+  face: string;
+  pieces: BuddyPart[];
 };
 
-const partTemplates: BuddyTemplate[] = [
+type CharacterBase = {
+  face: string;
+  parts: { kind: string; emoji: string }[];
+};
+
+const characterBases: CharacterBase[] = [
   {
-    kind: "eyes",
-    emoji: "👀",
-    homeX: 248,
-    homeY: 212,
-    startX: 92,
-    startY: 352
+    face: "🙂",
+    parts: [
+      { kind: "eyes", emoji: "👀" },
+      { kind: "nose", emoji: "👃" },
+      { kind: "bow", emoji: "🎀" },
+      { kind: "sparkle", emoji: "✨" }
+    ]
   },
   {
-    kind: "nose",
-    emoji: "👃",
-    homeX: 378,
-    homeY: 212,
-    startX: 222,
-    startY: 352
+    face: "🐱",
+    parts: [
+      { kind: "eyes", emoji: "👀" },
+      { kind: "nose", emoji: "👅" },
+      { kind: "bow", emoji: "🎀" },
+      { kind: "sparkle", emoji: "🐟" }
+    ]
   },
   {
-    kind: "bow",
-    emoji: "🎀",
-    homeX: 312,
-    homeY: 308,
-    startX: 352,
-    startY: 352
+    face: "🐻",
+    parts: [
+      { kind: "eyes", emoji: "👀" },
+      { kind: "nose", emoji: "🍯" },
+      { kind: "bow", emoji: "🧣" },
+      { kind: "sparkle", emoji: "⭐" }
+    ]
   },
   {
-    kind: "sparkle",
-    emoji: "✨",
-    homeX: 314,
-    homeY: 108,
-    startX: 482,
-    startY: 352
+    face: "👽",
+    parts: [
+      { kind: "eyes", emoji: "👁️" },
+      { kind: "nose", emoji: "👄" },
+      { kind: "bow", emoji: "🎩" },
+      { kind: "sparkle", emoji: "🛸" }
+    ]
   }
 ];
+
+const slotPositions: Record<string, { targetX: number; targetY: number; startX: number; startY: number }> = {
+  eyes: { targetX: 248, targetY: 212, startX: 92, startY: 352 },
+  nose: { targetX: 378, targetY: 212, startX: 222, startY: 352 },
+  bow: { targetX: 312, targetY: 308, startX: 352, startY: 352 },
+  sparkle: { targetX: 314, targetY: 108, startX: 482, startY: 352 }
+};
 
 export function BuddyGame({
   familyMode,
@@ -65,92 +74,75 @@ export function BuddyGame({
   familyMode: FamilyMode;
   onHome: () => void;
 }) {
-  const pointerIdRef = useRef<number | null>(null);
-  const dragIdRef = useRef<string | null>(null);
-  const offsetRef = useRef({ x: 0, y: 0 });
-  const [pieces, setPieces] = useState(() => createBuddyRound(familyMode));
+  const audio = useAudio();
+  const celebration = useCelebration();
+  const roundCountRef = useRef(0);
+  const previousBaseRef = useRef<string | undefined>(undefined);
+
+  const [round, setRound] = useState<BuddyRound>(() => {
+    const result = createBuddyRound(familyMode, undefined);
+    previousBaseRef.current = result.face;
+    return result;
+  });
   const [buddies, setBuddies] = useState(0);
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    setPieces(createBuddyRound(familyMode));
+    audio.playMusic("whimsical");
+  }, []);
+
+  useEffect(() => {
+    const result = createBuddyRound(familyMode, previousBaseRef.current);
+    previousBaseRef.current = result.face;
+    setRound(result);
     setDone(false);
   }, [familyMode]);
 
+  const setPieces = (updater: (current: SnapPiece[]) => SnapPiece[]) => {
+    setRound((current) => ({
+      ...current,
+      pieces: updater(current.pieces) as BuddyPart[]
+    }));
+  };
+
+  const snapDrag = useSnapDrag({
+    pieces: round.pieces,
+    setPieces,
+    onSnap: () => {
+      audio.play("chime");
+    }
+  });
+
   useEffect(() => {
-    if (!pieces.every((piece) => piece.matched)) {
+    if (round.pieces.length === 0 || !round.pieces.every((piece) => piece.matched)) {
       return;
     }
 
     setDone(true);
     setBuddies((count) => count + 1);
+    roundCountRef.current += 1;
+
+    if (roundCountRef.current % 5 === 0) {
+      celebration.megaCelebrate();
+    } else {
+      celebration.celebrate();
+    }
+
     const timer = window.setTimeout(() => {
-      setPieces(createBuddyRound(familyMode));
+      const result = createBuddyRound(familyMode, previousBaseRef.current);
+      previousBaseRef.current = result.face;
+      setRound(result);
       setDone(false);
     }, 1600);
 
     return () => window.clearTimeout(timer);
-  }, [familyMode, pieces]);
+  }, [familyMode, round.pieces]);
 
-  const beginDrag = (event: PointerEvent<HTMLButtonElement>, piece: BuddyPart) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    pointerIdRef.current = event.pointerId;
-    dragIdRef.current = piece.id;
-    offsetRef.current = {
-      x: event.clientX - rect.left,
-      y: event.clientY - rect.top
-    };
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-
-  const moveDrag = (event: PointerEvent<HTMLDivElement>) => {
-    if (!pointerIdRef.current || pointerIdRef.current !== event.pointerId || !dragIdRef.current) {
-      return;
+  const handlePointerDown = (e: React.PointerEvent<HTMLElement>, piece: BuddyPart) => {
+    if (!piece.matched) {
+      audio.play("whoosh");
     }
-
-    const boardRect = event.currentTarget.getBoundingClientRect();
-    const nextX = event.clientX - boardRect.left - offsetRef.current.x;
-    const nextY = event.clientY - boardRect.top - offsetRef.current.y;
-
-    setPieces((current) =>
-      current.map((piece) =>
-        piece.id === dragIdRef.current
-          ? {
-              ...piece,
-              x: clamp(nextX, 12, boardRect.width - 92),
-              y: clamp(nextY, 12, boardRect.height - 92)
-            }
-          : piece
-      )
-    );
-  };
-
-  const endDrag = (event: PointerEvent<HTMLDivElement>) => {
-    if (!pointerIdRef.current || pointerIdRef.current !== event.pointerId || !dragIdRef.current) {
-      return;
-    }
-
-    const currentId = dragIdRef.current;
-    setPieces((current) =>
-      current.map((piece) => {
-        if (piece.id !== currentId) {
-          return piece;
-        }
-
-        const nearHome =
-          Math.abs(piece.x - piece.homeX) < 36 &&
-          Math.abs(piece.y - piece.homeY) < 36;
-
-        if (nearHome) {
-          return { ...piece, x: piece.homeX, y: piece.homeY, matched: true };
-        }
-
-        return piece;
-      })
-    );
-
-    pointerIdRef.current = null;
-    dragIdRef.current = null;
+    snapDrag.handlers.onPointerDown(e, piece);
   };
 
   return (
@@ -159,33 +151,35 @@ export function BuddyGame({
         title="Arma tu Amiguito"
         subtitle="Arrastra ojos y accesorios a su lugar para completar la carita"
         onHome={onHome}
+        muted={audio.muted}
+        onToggleMute={audio.toggleMute}
       />
 
       <div className="game-layout">
         <div className="play-panel buddy-panel">
           <div
             className={`buddy-stage ${done ? "done" : ""}`}
-            onPointerMove={moveDrag}
-            onPointerUp={endDrag}
-            onPointerCancel={endDrag}
+            onPointerMove={snapDrag.handlers.onPointerMove}
+            onPointerUp={snapDrag.handlers.onPointerUp}
+            onPointerCancel={snapDrag.handlers.onPointerCancel}
           >
             <div className="buddy-tray" aria-hidden="true" />
-            <div className="buddy-body">🙂</div>
+            <div className="buddy-body">{round.face}</div>
 
-            {pieces.map((piece) => (
+            {round.pieces.map((piece) => (
               <div
                 key={`slot-${piece.id}`}
-                className={`buddy-slot ${piece.kind} ${piece.matched ? "matched" : ""}`}
-                style={{ left: piece.homeX, top: piece.homeY }}
+                className={`buddy-slot ${piece.kind} ${piece.matched ? "matched" : ""} ${snapDrag.glowingTargetIds.has(piece.id) ? "glow" : ""}`}
+                style={{ left: piece.targetX, top: piece.targetY }}
               />
             ))}
 
-            {pieces.map((piece) => (
+            {round.pieces.map((piece) => (
               <button
                 key={piece.id}
-                className={`buddy-part ${piece.matched ? "matched" : ""}`}
+                className={`buddy-part ${piece.matched ? "matched" : ""} ${snapDrag.activeDragId === piece.id ? "dragging" : ""}`}
                 style={{ left: piece.x, top: piece.y }}
-                onPointerDown={(event) => beginDrag(event, piece)}
+                onPointerDown={(e) => handlePointerDown(e, piece)}
                 disabled={piece.matched}
               >
                 {piece.emoji}
@@ -193,11 +187,12 @@ export function BuddyGame({
             ))}
 
             {done ? <div className="round-chip">Amiguito listo</div> : null}
+            {celebration.overlay}
           </div>
         </div>
 
         <aside className="side-panel">
-          <StatCard label="Piezas" value={`${pieces.length}`} icon="✨" />
+          <StatCard label="Piezas" value={`${round.pieces.length}`} icon="✨" />
           <StatCard label="Caritas armadas" value={`${buddies}`} icon="👾" />
           <div className="tip-card">
             <strong>Qué practica</strong>
@@ -209,20 +204,24 @@ export function BuddyGame({
   );
 }
 
-function createBuddyRound(familyMode: FamilyMode) {
+function createBuddyRound(familyMode: FamilyMode, previousFace?: string): BuddyRound {
+  const pool = characterBases.filter((base) => base.face !== previousFace);
+  const base = pool[Math.floor(Math.random() * pool.length)] ?? characterBases[0];
   const count = familyMode === "3-5" ? 3 : 4;
-  return partTemplates.slice(0, count).map((template, index) => ({
-    id: `${template.kind}-${Date.now()}-${index}`,
-    kind: template.kind,
-    emoji: template.emoji,
-    x: template.startX,
-    y: template.startY,
-    homeX: template.homeX,
-    homeY: template.homeY,
-    matched: false
-  }));
-}
 
-function clamp(value: number, min: number, max: number) {
-  return Math.max(min, Math.min(max, value));
+  const pieces: BuddyPart[] = base.parts.slice(0, count).map((part, index) => {
+    const slot = slotPositions[part.kind];
+    return {
+      id: `${part.kind}-${Date.now()}-${index}`,
+      kind: part.kind,
+      emoji: part.emoji,
+      x: slot.startX,
+      y: slot.startY,
+      targetX: slot.targetX,
+      targetY: slot.targetY,
+      matched: false
+    };
+  });
+
+  return { face: base.face, pieces };
 }
