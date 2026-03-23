@@ -62,3 +62,24 @@ export type DrawingStroke = {
   size: number;
   points: DrawingPoint[];
 };
+
+export type SoundName = "pop" | "chime" | "whoosh" | "buzz" | "fanfare" | "megaCelebrate";
+
+export type MusicMood = "curious" | "playful" | "calm" | "creative" | "adventure" | "cheerful" | "whimsical" | "cozy";
+
+export type SnapPiece = {
+  id: string;
+  x: number;
+  y: number;
+  targetX: number;
+  targetY: number;
+  matched: boolean;
+};
+
+export type DrawingStamp = {
+  id: number;
+  emoji: string;
+  x: number;
+  y: number;
+  size: number;
+};
