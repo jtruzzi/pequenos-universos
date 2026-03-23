@@ -426,12 +426,13 @@ button {
 .home-button {
   display: inline-grid;
   place-items: center;
-  min-width: 56px;
-  min-height: 56px;
-  border-radius: 20px;
+  min-width: 64px;
+  min-height: 64px;
+  border-radius: 22px;
   background: linear-gradient(135deg, #ffe07f, #ffb8cf);
   color: #2b2142;
   font-weight: 900;
+  font-size: 2rem;
   box-shadow: 0 14px 24px rgba(0, 0, 0, 0.12);
 }
 
@@ -591,18 +592,22 @@ button {
 
 .top-bar {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto 1fr auto;
   gap: 14px;
   align-items: center;
 }
 
 .mute-button {
   margin-left: auto;
-  font-size: 1.5rem;
-  padding: 6px 10px;
-  border-radius: 12px;
+  font-size: 2rem;
+  padding: 10px 14px;
+  min-width: 56px;
+  min-height: 56px;
+  border-radius: 16px;
   background: rgba(255, 255, 255, 0.25);
   transition: background 0.15s;
+  display: grid;
+  place-items: center;
 }
 .mute-button:active {
   background: rgba(255, 255, 255, 0.45);
