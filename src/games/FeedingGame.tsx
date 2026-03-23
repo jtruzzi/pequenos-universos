@@ -1,7 +1,10 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useState } from "react";
+import { useAudio } from "../audio/useAudio";
 import { StatCard } from "../components/StatCard";
 import { TopBar } from "../components/TopBar";
-import type { FamilyMode } from "../types";
+import { useCelebration } from "../effects/useCelebration";
+import { useSnapDrag } from "../hooks/useSnapDrag";
+import type { FamilyMode, SnapPiece } from "../types";
 
 type FoodPiece = {
   id: string;
@@ -14,48 +17,15 @@ type FoodPiece = {
   matched: boolean;
 };
 
-type FoodTemplate = {
-  emoji: string;
-  friendEmoji: string;
-  startX: number;
-  startY: number;
-  targetX: number;
-  targetY: number;
-};
-
-const foodTemplates: FoodTemplate[] = [
-  {
-    emoji: "🍎",
-    friendEmoji: "🐰",
-    startX: 92,
-    startY: 372,
-    targetX: 128,
-    targetY: 276
-  },
-  {
-    emoji: "🍌",
-    friendEmoji: "🐻",
-    startX: 238,
-    startY: 372,
-    targetX: 312,
-    targetY: 220
-  },
-  {
-    emoji: "🍓",
-    friendEmoji: "🐥",
-    startX: 384,
-    startY: 372,
-    targetX: 496,
-    targetY: 276
-  },
-  {
-    emoji: "🥕",
-    friendEmoji: "🐱",
-    startX: 530,
-    startY: 372,
-    targetX: 680,
-    targetY: 220
-  }
+const foodPairs = [
+  { emoji: "🍎", friendEmoji: "🐰" },
+  { emoji: "🍌", friendEmoji: "🐻" },
+  { emoji: "🍓", friendEmoji: "🐥" },
+  { emoji: "🥕", friendEmoji: "🐱" },
+  { emoji: "🍇", friendEmoji: "🐶" },
+  { emoji: "🧀", friendEmoji: "🐭" },
+  { emoji: "🍯", friendEmoji: "🐝" },
+  { emoji: "🐟", friendEmoji: "🐧" }
 ];
 
 export function FeedingGame({
@@ -65,12 +35,22 @@ export function FeedingGame({
   familyMode: FamilyMode;
   onHome: () => void;
 }) {
-  const pointerIdRef = useRef<number | null>(null);
-  const dragIdRef = useRef<string | null>(null);
-  const offsetRef = useRef({ x: 0, y: 0 });
-  const [pieces, setPieces] = useState(() => createFeedingRound(familyMode));
+  const [pieces, setPieces] = useState<FoodPiece[]>(() => createFeedingRound(familyMode));
   const [served, setServed] = useState(0);
   const [done, setDone] = useState(false);
+
+  const audio = useAudio();
+  const celebration = useCelebration();
+
+  const { glowingTargetIds, handlers } = useSnapDrag({
+    pieces: pieces as unknown as SnapPiece[],
+    setPieces: setPieces as any,
+    onSnap: () => audio.play("chime")
+  });
+
+  useEffect(() => {
+    audio.playMusic("cozy");
+  }, []);
 
   useEffect(() => {
     setPieces(createFeedingRound(familyMode));
@@ -82,8 +62,16 @@ export function FeedingGame({
       return;
     }
 
+    const nextServed = served + 1;
     setDone(true);
-    setServed((count) => count + 1);
+    setServed(nextServed);
+
+    if (nextServed % 5 === 0) {
+      celebration.megaCelebrate();
+    } else {
+      celebration.celebrate();
+    }
+
     const timer = window.setTimeout(() => {
       setPieces(createFeedingRound(familyMode));
       setDone(false);
@@ -92,89 +80,32 @@ export function FeedingGame({
     return () => window.clearTimeout(timer);
   }, [familyMode, pieces]);
 
-  const beginDrag = (event: PointerEvent<HTMLButtonElement>, piece: FoodPiece) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    pointerIdRef.current = event.pointerId;
-    dragIdRef.current = piece.id;
-    offsetRef.current = {
-      x: event.clientX - rect.left,
-      y: event.clientY - rect.top
-    };
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-
-  const moveDrag = (event: PointerEvent<HTMLDivElement>) => {
-    if (!pointerIdRef.current || pointerIdRef.current !== event.pointerId || !dragIdRef.current) {
-      return;
-    }
-
-    const boardRect = event.currentTarget.getBoundingClientRect();
-    const nextX = event.clientX - boardRect.left - offsetRef.current.x;
-    const nextY = event.clientY - boardRect.top - offsetRef.current.y;
-
-    setPieces((current) =>
-      current.map((piece) =>
-        piece.id === dragIdRef.current
-          ? {
-              ...piece,
-              x: clamp(nextX, 12, boardRect.width - 96),
-              y: clamp(nextY, 12, boardRect.height - 96)
-            }
-          : piece
-      )
-    );
-  };
-
-  const endDrag = (event: PointerEvent<HTMLDivElement>) => {
-    if (!pointerIdRef.current || pointerIdRef.current !== event.pointerId || !dragIdRef.current) {
-      return;
-    }
-
-    const currentId = dragIdRef.current;
-    setPieces((current) =>
-      current.map((piece) => {
-        if (piece.id !== currentId) {
-          return piece;
-        }
-
-        const nearTarget =
-          Math.abs(piece.x - piece.targetX) < 44 &&
-          Math.abs(piece.y - piece.targetY) < 44;
-
-        if (nearTarget) {
-          return { ...piece, x: piece.targetX, y: piece.targetY, matched: true };
-        }
-
-        return piece;
-      })
-    );
-
-    pointerIdRef.current = null;
-    dragIdRef.current = null;
-  };
-
   return (
     <section className="play-screen feeding-screen">
       <TopBar
         title="Dale de Comer"
         subtitle="Arrastra la comida hasta la boca para servir a todos"
         onHome={onHome}
+        muted={audio.muted}
+        onToggleMute={audio.toggleMute}
       />
 
       <div className="game-layout">
         <div className="play-panel feeding-panel">
           <div
             className={`feeding-stage ${done ? "done" : ""}`}
-            onPointerMove={moveDrag}
-            onPointerUp={endDrag}
-            onPointerCancel={endDrag}
+            onPointerMove={handlers.onPointerMove}
+            onPointerUp={handlers.onPointerUp}
+            onPointerCancel={handlers.onPointerCancel}
           >
+            {celebration.overlay}
+
             <div className="feeding-tray" aria-hidden="true" />
             <div className="feeding-friends">
               {pieces.map((piece) => (
                 <div
                   key={`friend-${piece.id}`}
-                  className={`friend-card ${piece.matched ? "fed" : ""}`}
+                  className={`friend-card ${piece.matched ? "fed" : ""} ${glowingTargetIds.has(piece.id) ? "proximity" : ""}`}
                   style={{ left: piece.targetX - 38, top: piece.targetY - 82 }}
                 >
                   <span className="friend-request">{piece.emoji}</span>
@@ -189,7 +120,10 @@ export function FeedingGame({
                 key={piece.id}
                 className={`food-piece ${piece.matched ? "matched" : ""}`}
                 style={{ left: piece.x, top: piece.y }}
-                onPointerDown={(event) => beginDrag(event, piece)}
+                onPointerDown={(e) => {
+                  audio.play("whoosh");
+                  handlers.onPointerDown(e as any, piece as unknown as SnapPiece);
+                }}
                 disabled={piece.matched}
               >
                 {piece.emoji}
@@ -213,20 +147,20 @@ export function FeedingGame({
   );
 }
 
-function createFeedingRound(familyMode: FamilyMode) {
+function createFeedingRound(familyMode: FamilyMode): FoodPiece[] {
   const count = familyMode === "3-5" ? 3 : 4;
-  return foodTemplates.slice(0, count).map((template, index) => ({
-    id: `${template.emoji}-${Date.now()}-${index}`,
-    emoji: template.emoji,
-    friendEmoji: template.friendEmoji,
-    x: template.startX,
-    y: template.startY,
-    targetX: template.targetX,
-    targetY: template.targetY,
+  const shuffled = [...foodPairs].sort(() => Math.random() - 0.5);
+  const selected = shuffled.slice(0, count);
+  const spacing = 600 / (count + 1);
+
+  return selected.map((pair, index) => ({
+    id: `${pair.emoji}-${Date.now()}-${index}`,
+    emoji: pair.emoji,
+    friendEmoji: pair.friendEmoji,
+    x: 60 + spacing * (index + 1) - 40,
+    y: 372,
+    targetX: 60 + spacing * (index + 1) - 40,
+    targetY: 240,
     matched: false
   }));
-}
-
-function clamp(value: number, min: number, max: number) {
-  return Math.max(min, Math.min(max, value));
 }
