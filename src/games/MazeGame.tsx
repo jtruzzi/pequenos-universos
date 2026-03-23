@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useAudio } from "../audio/useAudio";
 import { StatCard } from "../components/StatCard";
 import { TopBar } from "../components/TopBar";
+import { useCelebration } from "../effects/useCelebration";
 import type { FamilyMode } from "../types";
 
 type Point = {
@@ -257,9 +259,12 @@ export function MazeGame({
   familyMode: FamilyMode;
   onHome: () => void;
 }) {
+  const audio = useAudio();
+  const celebration = useCelebration();
   const svgRef = useRef<SVGSVGElement | null>(null);
   const pointerIdRef = useRef<number | null>(null);
   const dragOffsetRef = useRef<Point>({ x: 0, y: 0 });
+  const roundCountRef = useRef(0);
   const [mazeIndex, setMazeIndex] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [tokenPoint, setTokenPoint] = useState<Point>(templates[0]!.path[0]!);
@@ -271,6 +276,11 @@ export function MazeGame({
   const finishPoint = maze.path[maze.path.length - 1]!;
   const finishRadius = familyMode === "3-5" ? 52 : 42;
   const safeDistance = maze.corridorWidth / 2 - tokenRadius;
+
+  useEffect(() => {
+    audio.playMusic("adventure");
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     setTokenPoint(maze.path[0]!);
@@ -304,6 +314,7 @@ export function MazeGame({
       x: point.x - tokenPoint.x,
       y: point.y - tokenPoint.y
     };
+    audio.play("whoosh");
     pointerIdRef.current = event.pointerId;
     setDragging(true);
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -326,6 +337,7 @@ export function MazeGame({
     const nearest = nearestDistanceOnPath(maze.path, desiredPoint);
 
     if (nearest > safeDistance) {
+      audio.play("buzz");
       setBumps((current) => current + 1);
       setTokenPoint(maze.path[0]!);
       setDragging(false);
@@ -338,6 +350,12 @@ export function MazeGame({
     setTokenPoint(desiredPoint);
 
     if (distanceBetween(desiredPoint, finishPoint) <= finishRadius) {
+      roundCountRef.current += 1;
+      if (roundCountRef.current % 5 === 0) {
+        celebration.megaCelebrate();
+      } else {
+        celebration.celebrate();
+      }
       setRounds((current) => current + 1);
       setDragging(false);
       pointerIdRef.current = null;
@@ -365,6 +383,8 @@ export function MazeGame({
         title="Caminitos Magicos"
         subtitle="Agarra la pieza y llevala hasta el premio sin tocar los bordes"
         onHome={onHome}
+        muted={audio.muted}
+        onToggleMute={audio.toggleMute}
       />
 
       <div className="game-layout maze-layout">
@@ -464,6 +484,7 @@ export function MazeGame({
 
             {flash === "error" ? <div className="maze-flash error" aria-hidden="true" /> : null}
             {flash === "win" ? <div className="maze-flash win" aria-hidden="true" /> : null}
+            {celebration.overlay}
           </div>
         </div>
 
