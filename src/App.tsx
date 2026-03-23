@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Sky } from "./components/Sky";
+import { SearchGame } from "./games/SearchGame";
+import { CleanGame } from "./games/CleanGame";
 import { MemoryGame } from "./games/MemoryGame";
 import { DrawingGame } from "./games/DrawingGame";
 import { MazeGame } from "./games/MazeGame";
@@ -71,6 +73,14 @@ function App() {
             dismissInstallHint={() => setShowInstallHint(false)}
           />
         </div>
+      ) : null}
+
+      {screen === "search" ? (
+        <SearchGame familyMode={progress.familyMode} onHome={() => setScreen("home")} />
+      ) : null}
+
+      {screen === "clean" ? (
+        <CleanGame familyMode={progress.familyMode} onHome={() => setScreen("home")} />
       ) : null}
 
       {screen === "memory" ? (

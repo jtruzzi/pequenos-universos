@@ -2,6 +2,26 @@ import type { PlaygroundCard } from "../types";
 
 export const playgroundCards: PlaygroundCard[] = [
   {
+    id: "search",
+    emoji: "🔎",
+    name: "Busca y Encuentra",
+    strap: "Tocar, mirar y celebrar",
+    description: "Encontrar dibujitos grandes escondidos en escenas amables y llenas de color.",
+    age: "ideal desde los 3",
+    colors: ["#ffd587", "#97dcff"],
+    growthNote: "Despues puede crecer a escenas tematicas, pistas suaves y busquedas cooperativas."
+  },
+  {
+    id: "clean",
+    emoji: "🧽",
+    name: "Limpia y Descubre",
+    strap: "Pasar el dedo y revelar",
+    description: "Limpiar manchas grandes para descubrir amiguitos, tesoros y sorpresas abajo.",
+    age: "ideal desde los 3",
+    colors: ["#ffe09b", "#8fe2d4"],
+    growthNote: "Despues puede crecer a espuma, ventanas, nieve, barro y escenas para revelar."
+  },
+  {
     id: "memory",
     emoji: "🐻",
     name: "Parejas del Bosque",

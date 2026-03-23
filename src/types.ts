@@ -1,5 +1,7 @@
 export type PlaygroundId =
   | "home"
+  | "search"
+  | "clean"
   | "memory"
   | "drawing"
   | "maze"

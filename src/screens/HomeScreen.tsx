@@ -164,6 +164,10 @@ export function HomeScreen({
 
 function labelForPlayground(id: Exclude<PlaygroundId, "home"> | string) {
   switch (id) {
+    case "search":
+      return "busca y encuentra";
+    case "clean":
+      return "limpieza";
     case "memory":
       return "parejas";
     case "drawing":
