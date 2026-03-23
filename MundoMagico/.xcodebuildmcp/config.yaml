@@ -1,0 +1,7 @@
+schemaVersion: 1
+sessionDefaults:
+  projectPath: /Users/jtruzzi/dev/games/MundoMagico/MundoMagico.xcodeproj
+  scheme: MundoMagico
+  simulatorName: iPad (A16)
+  simulatorId: A01EB108-70A7-4DF7-A375-30569E1C737B
+  simulatorPlatform: iOS Simulator
