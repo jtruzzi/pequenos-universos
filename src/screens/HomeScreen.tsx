@@ -15,8 +15,7 @@ export function HomeScreen({
   showInstallHint: boolean;
   dismissInstallHint: () => void;
 }) {
-  const totalMoments =
-    progress.sparklesCelebrations + progress.memoryWins * 8 + progress.bestMusicCombo;
+  const totalMoments = progress.memoryWins * 8 + progress.sessionsStarted;
 
   return (
     <main className="home-screen">
@@ -163,17 +162,21 @@ export function HomeScreen({
   );
 }
 
-function labelForPlayground(id: Exclude<PlaygroundId, "home">) {
+function labelForPlayground(id: Exclude<PlaygroundId, "home"> | string) {
   switch (id) {
-    case "sparkles":
-      return "chispas";
     case "memory":
       return "parejas";
-    case "music":
-      return "ritmos";
     case "drawing":
       return "dibujo";
     case "maze":
       return "caminitos";
+    case "sorting":
+      return "formas";
+    case "buddy":
+      return "amiguitos";
+    case "feeding":
+      return "comidita";
+    default:
+      return "otro rincón";
   }
 }

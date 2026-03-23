@@ -1,19 +1,18 @@
 import { useEffect, useState } from "react";
 import { Sky } from "./components/Sky";
-import { SparklesGame } from "./games/SparklesGame";
 import { MemoryGame } from "./games/MemoryGame";
-import { MusicGame } from "./games/MusicGame";
 import { DrawingGame } from "./games/DrawingGame";
 import { MazeGame } from "./games/MazeGame";
+import { SortingGame } from "./games/SortingGame";
+import { BuddyGame } from "./games/BuddyGame";
+import { FeedingGame } from "./games/FeedingGame";
 import { usePersistentState } from "./hooks/usePersistentState";
 import { HomeScreen } from "./screens/HomeScreen";
 import type { PlaygroundId, PlaygroundProgress } from "./types";
 
 const initialProgress: PlaygroundProgress = {
   familyMode: "3-5",
-  sparklesCelebrations: 0,
   memoryWins: 0,
-  bestMusicCombo: 0,
   sessionsStarted: 0,
   lastPlayed: null
 };
@@ -74,20 +73,6 @@ function App() {
         </div>
       ) : null}
 
-      {screen === "sparkles" ? (
-        <SparklesGame
-          familyMode={progress.familyMode}
-          sparkles={progress.sparklesCelebrations}
-          onHome={() => setScreen("home")}
-          onCelebrate={() =>
-            setProgress((current) => ({
-              ...current,
-              sparklesCelebrations: current.sparklesCelebrations + 1
-            }))
-          }
-        />
-      ) : null}
-
       {screen === "memory" ? (
         <MemoryGame
           familyMode={progress.familyMode}
@@ -102,26 +87,24 @@ function App() {
         />
       ) : null}
 
-      {screen === "music" ? (
-        <MusicGame
-          familyMode={progress.familyMode}
-          bestCombo={progress.bestMusicCombo}
-          onHome={() => setScreen("home")}
-          onCombo={(nextCombo) =>
-            setProgress((current) => ({
-              ...current,
-              bestMusicCombo: Math.max(current.bestMusicCombo, nextCombo)
-            }))
-          }
-        />
-      ) : null}
-
       {screen === "drawing" ? (
         <DrawingGame familyMode={progress.familyMode} onHome={() => setScreen("home")} />
       ) : null}
 
       {screen === "maze" ? (
         <MazeGame familyMode={progress.familyMode} onHome={() => setScreen("home")} />
+      ) : null}
+
+      {screen === "sorting" ? (
+        <SortingGame familyMode={progress.familyMode} onHome={() => setScreen("home")} />
+      ) : null}
+
+      {screen === "buddy" ? (
+        <BuddyGame familyMode={progress.familyMode} onHome={() => setScreen("home")} />
+      ) : null}
+
+      {screen === "feeding" ? (
+        <FeedingGame familyMode={progress.familyMode} onHome={() => setScreen("home")} />
       ) : null}
     </div>
   );

@@ -993,6 +993,248 @@ button {
   animation: miss-flash 520ms ease-out forwards;
 }
 
+.sort-panel,
+.buddy-panel,
+.feeding-panel {
+  display: grid;
+  align-content: start;
+}
+
+.sort-stage,
+.buddy-stage,
+.feeding-stage {
+  position: relative;
+  min-height: 60dvh;
+  overflow: hidden;
+  border-radius: 34px;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.58), transparent 28%),
+    linear-gradient(180deg, #fff1c9 0%, #ffd7e4 44%, #9fe4f6 100%);
+}
+
+.sort-stage {
+  min-height: 68dvh;
+}
+
+.buddy-stage {
+  min-height: 68dvh;
+}
+
+.feeding-stage {
+  min-height: 68dvh;
+}
+
+.sort-home,
+.sort-piece,
+.buddy-slot,
+.buddy-part,
+.food-piece,
+.friend-card {
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+
+.sort-home,
+.sort-piece {
+  width: 92px;
+  height: 92px;
+  border-radius: 28px;
+  font-size: 3rem;
+}
+
+.sort-home {
+  background: rgba(255, 255, 255, 0.48);
+  border: 3px dashed rgba(112, 80, 184, 0.42);
+  color: rgba(112, 80, 184, 0.52);
+}
+
+.sort-home.matched {
+  background: rgba(156, 232, 183, 0.62);
+}
+
+.sort-piece {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 16px 24px rgba(91, 48, 117, 0.14);
+}
+
+.sort-piece.circle {
+  background: linear-gradient(180deg, #ffd0de, #fff2f6);
+}
+
+.sort-piece.square {
+  background: linear-gradient(180deg, #d7ecff, #f4faff);
+}
+
+.sort-piece.triangle {
+  background: linear-gradient(180deg, #e2d5ff, #f6f1ff);
+}
+
+.sort-piece.star {
+  background: linear-gradient(180deg, #ffe29d, #fff7dc);
+}
+
+.sort-home.circle {
+  background: rgba(255, 208, 222, 0.3);
+}
+
+.sort-home.square {
+  background: rgba(185, 226, 255, 0.34);
+}
+
+.sort-home.triangle {
+  background: rgba(213, 199, 255, 0.34);
+}
+
+.sort-home.star {
+  background: rgba(255, 228, 157, 0.34);
+}
+
+.sort-piece.circle,
+.sort-home.circle {
+  border-radius: 50%;
+}
+
+.sort-piece.triangle,
+.sort-home.triangle {
+  border-radius: 28px;
+}
+
+.sort-piece.triangle span,
+.sort-home.triangle span {
+  font-size: 4rem;
+}
+
+.sort-piece.matched {
+  pointer-events: none;
+}
+
+.buddy-body {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  font-size: 11rem;
+  filter: drop-shadow(0 16px 22px rgba(112, 80, 184, 0.16));
+}
+
+.buddy-tray {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  height: 132px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.86));
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow: inset 0 10px 24px rgba(255, 255, 255, 0.32);
+}
+
+.buddy-slot,
+.buddy-part {
+  width: 82px;
+  height: 82px;
+  border-radius: 24px;
+  font-size: 2.7rem;
+}
+
+.buddy-slot {
+  background: rgba(255, 255, 255, 0.46);
+  border: 3px dashed rgba(112, 80, 184, 0.34);
+}
+
+.buddy-slot.matched {
+  background: rgba(255, 215, 126, 0.52);
+}
+
+.buddy-slot.sparkle {
+  border-radius: 50%;
+}
+
+.buddy-part {
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 16px 24px rgba(91, 48, 117, 0.14);
+  z-index: 2;
+}
+
+.friend-card {
+  width: 102px;
+  height: 146px;
+  padding-top: 10px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.82);
+  gap: 4px;
+  box-shadow: 0 18px 26px rgba(91, 48, 117, 0.1);
+}
+
+.friend-card.fed {
+  background: rgba(173, 235, 189, 0.78);
+}
+
+.feeding-tray {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  height: 136px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.88));
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow: inset 0 10px 24px rgba(255, 255, 255, 0.34);
+}
+
+.friend-request {
+  width: 54px;
+  height: 54px;
+  margin-top: -26px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 2rem;
+  box-shadow: 0 10px 18px rgba(91, 48, 117, 0.1);
+}
+
+.friend-face {
+  font-size: 2.8rem;
+}
+
+.friend-mouth {
+  width: 58px;
+  height: 42px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: rgba(255, 239, 245, 0.92);
+  border: 2px dashed rgba(219, 122, 156, 0.42);
+  font-size: 1.35rem;
+}
+
+.food-piece {
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.94);
+  font-size: 2.8rem;
+  box-shadow: 0 16px 24px rgba(91, 48, 117, 0.14);
+  z-index: 2;
+}
+
+.food-piece.matched {
+  pointer-events: none;
+}
+
+.round-chip {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(255, 250, 241, 0.92);
+  color: #2b2142;
+  font-weight: 900;
+  box-shadow: 0 16px 24px rgba(91, 48, 117, 0.16);
+}
+
 .drawing-panel {
   display: grid;
   gap: 18px;

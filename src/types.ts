@@ -1,4 +1,11 @@
-export type PlaygroundId = "home" | "sparkles" | "memory" | "music" | "drawing" | "maze";
+export type PlaygroundId =
+  | "home"
+  | "memory"
+  | "drawing"
+  | "maze"
+  | "sorting"
+  | "buddy"
+  | "feeding";
 
 export type FamilyMode = "3-5" | "6-8";
 
@@ -37,9 +44,7 @@ export type MemoryTile = {
 
 export type PlaygroundProgress = {
   familyMode: FamilyMode;
-  sparklesCelebrations: number;
   memoryWins: number;
-  bestMusicCombo: number;
   sessionsStarted: number;
   lastPlayed: Exclude<PlaygroundId, "home"> | null;
 };

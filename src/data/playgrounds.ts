@@ -2,16 +2,6 @@ import type { PlaygroundCard } from "../types";
 
 export const playgroundCards: PlaygroundCard[] = [
   {
-    id: "sparkles",
-    emoji: "🫧",
-    name: "Lluvia de Chispas",
-    strap: "Moverse, tocar y celebrar",
-    description: "Explotar burbujas gigantes, juntar estrellas y llenar la pantalla de fiesta.",
-    age: "ideal desde los 3",
-    colors: ["#ffe58a", "#ff9dbd"],
-    growthNote: "Despues puede crecer a pintura con dedos, globos sorpresa y mini-causas y efecto."
-  },
-  {
     id: "memory",
     emoji: "🐻",
     name: "Parejas del Bosque",
@@ -20,16 +10,6 @@ export const playgroundCards: PlaygroundCard[] = [
     age: "ideal desde los 4",
     colors: ["#97e6a4", "#7ad7f7"],
     growthNote: "Despues podemos sumar animales, letras, categorias y modos cooperativos."
-  },
-  {
-    id: "music",
-    emoji: "🥁",
-    name: "Escenario de Ritmos",
-    strap: "Golpes grandes y canciones cortas",
-    description: "Tocar al ritmo con luces, combos visuales y una vibra de showcito pop.",
-    age: "ideal desde los 4",
-    colors: ["#c59aff", "#ff8db4"],
-    growthNote: "Despues puede vivir con canciones reales, personajes y shows tematicos."
   },
   {
     id: "drawing",
@@ -50,6 +30,36 @@ export const playgroundCards: PlaygroundCard[] = [
     age: "ideal desde los 4",
     colors: ["#ffc388", "#8fdcff"],
     growthNote: "Despues puede crecer a llaves, puertas, curvas mas finas y recorridos tematicos."
+  },
+  {
+    id: "sorting",
+    emoji: "🔷",
+    name: "Casitas de Formas",
+    strap: "Mover y encastrar",
+    description: "Lleva cada figura a su casita para practicar mano, vista y forma.",
+    age: "ideal desde los 3",
+    colors: ["#ffcb85", "#96e3b3"],
+    growthNote: "Despues puede crecer a colores, letras, categorias y mas piezas a la vez."
+  },
+  {
+    id: "buddy",
+    emoji: "👾",
+    name: "Arma tu Amiguito",
+    strap: "Piezas grandes y caritas",
+    description: "Arrastra ojos, moños y accesorios a su lugar para construir personajes adorables.",
+    age: "ideal desde los 3",
+    colors: ["#ff9dc0", "#9fd7ff"],
+    growthNote: "Despues puede crecer a disfraces, estaciones y personajes coleccionables."
+  },
+  {
+    id: "feeding",
+    emoji: "🍎",
+    name: "Dale de Comer",
+    strap: "Arrastrar hacia la boca",
+    description: "Lleva la comida correcta al amigo correcto para practicar precision y control.",
+    age: "ideal desde los 4",
+    colors: ["#ffd97d", "#ffab84"],
+    growthNote: "Despues puede crecer a recetas, pedidos dobles y amigos nuevos."
   }
 ];
 
