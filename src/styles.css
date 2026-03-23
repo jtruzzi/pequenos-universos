@@ -1880,3 +1880,125 @@ button {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
+
+/* --- Sparkle --- */
+.sparkle-container {
+  position: absolute;
+  pointer-events: none;
+  z-index: 50;
+}
+.sparkle-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffd93d;
+  animation: sparkle-burst 0.4s ease-out var(--delay) forwards;
+  opacity: 0;
+}
+@keyframes sparkle-burst {
+  0% { transform: translate(0, 0) scale(0); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; }
+}
+
+/* --- Confetti --- */
+.confetti-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  left: var(--left);
+  top: 50%;
+  background: var(--color);
+  border-radius: 2px;
+  animation: confetti-fly 1.5s ease-out var(--delay) forwards;
+  opacity: 0;
+}
+.confetti-piece.circle { border-radius: 50%; }
+@keyframes confetti-fly {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--spin)); opacity: 0; }
+}
+
+/* --- Emoji Rain --- */
+.emoji-rain-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+.emoji-drop {
+  position: absolute;
+  left: var(--left);
+  top: -40px;
+  animation: emoji-fall var(--duration) ease-in var(--delay) forwards;
+}
+@keyframes emoji-fall {
+  0% { transform: translateY(0); opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(calc(100vh + 60px)); opacity: 0; }
+}
+
+/* --- Micro-interactions --- */
+.search-object:active,
+.memory-tile:active,
+.sort-piece:active,
+.buddy-part:active,
+.food-piece:active {
+  transform: scale(1.05);
+}
+
+.sort-piece:not(.matched),
+.buddy-part:not(.matched),
+.food-piece:not(.matched) {
+  animation: breathe 2s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 213, 135, 0); }
+  50% { box-shadow: 0 0 12px 4px rgba(255, 213, 135, 0.4); }
+}
+
+/* --- Snap proximity glow --- */
+.sort-home.proximity,
+.buddy-slot.proximity,
+.friend-card.proximity {
+  animation: proximity-pulse 0.6s ease-in-out infinite;
+}
+@keyframes proximity-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(110, 217, 110, 0); }
+  50% { box-shadow: 0 0 16px 6px rgba(110, 217, 110, 0.5); }
+}
+
+/* --- Snap bounce --- */
+.sort-piece.snapping,
+.buddy-part.snapping,
+.food-piece.snapping {
+  transition: left 0.15s ease-out, top 0.15s ease-out;
+  animation: snap-bounce 0.2s ease-out;
+}
+@keyframes snap-bounce {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* --- Game screen entry --- */
+.play-screen {
+  animation: slideIn 0.2s ease-out;
+}
+@keyframes slideIn {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Round transition --- */
+.search-stage,
+.clean-stage,
+.sort-stage,
+.buddy-stage,
+.feeding-stage {
+  transition: opacity 0.2s ease;
+}
