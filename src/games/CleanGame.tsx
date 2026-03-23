@@ -103,6 +103,8 @@ export function CleanGame({
     const y = event.clientY - boardRect.top;
 
     setSponge({ x, y, visible: true });
+
+    let justCleaned = false;
     setRound((current) => {
       const updatedPatches = current.patches.map((patch) => {
         const centerX = patch.x + patch.size / 2;
@@ -116,7 +118,7 @@ export function CleanGame({
         const newLevel = Math.max(0, patch.level - 28);
 
         if (newLevel === 0 && patch.level > 0) {
-          audio.play("chime");
+          justCleaned = true;
         }
 
         return {
@@ -127,6 +129,10 @@ export function CleanGame({
 
       return { ...current, patches: updatedPatches };
     });
+
+    if (justCleaned) {
+      audio.play("chime");
+    }
   };
 
   const beginScrub = (event: PointerEvent<HTMLDivElement>) => {

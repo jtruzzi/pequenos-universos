@@ -197,6 +197,11 @@ button {
   gap: 18px;
 }
 
+.play-screen {
+  overflow-y: auto;
+  max-height: 100%;
+}
+
 .home-screen {
   min-height: max-content;
   grid-template-rows: auto auto auto 1fr;
@@ -1115,6 +1120,14 @@ button {
   background: linear-gradient(180deg, #ffe29d, #fff7dc);
 }
 
+.sort-piece.hexagon {
+  background: linear-gradient(180deg, #d5f5e3, #f0faf4);
+}
+
+.sort-piece.heart {
+  background: linear-gradient(180deg, #ffd6d6, #fff2f2);
+}
+
 .sort-home.circle {
   background: rgba(255, 208, 222, 0.3);
 }
@@ -1828,6 +1841,14 @@ button {
 
   .install-banner {
     align-items: flex-start;
+  }
+
+  .sort-stage,
+  .buddy-stage,
+  .feeding-stage,
+  .search-stage,
+  .clean-stage {
+    min-height: 44dvh;
   }
 }
 
