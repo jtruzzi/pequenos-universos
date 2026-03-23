@@ -25,47 +25,60 @@ const characterBases: CharacterBase[] = [
   {
     face: "🙂",
     parts: [
-      { kind: "eyes", emoji: "👀" },
-      { kind: "nose", emoji: "👃" },
-      { kind: "bow", emoji: "🎀" },
-      { kind: "sparkle", emoji: "✨" }
+      { kind: "left-eye", emoji: "👁️" },
+      { kind: "right-eye", emoji: "👁️" },
+      { kind: "mouth", emoji: "👄" },
+      { kind: "accessory", emoji: "🎀" },
+      { kind: "crown", emoji: "✨" }
     ]
   },
   {
     face: "🐱",
     parts: [
-      { kind: "eyes", emoji: "👀" },
-      { kind: "nose", emoji: "👅" },
-      { kind: "bow", emoji: "🎀" },
-      { kind: "sparkle", emoji: "🐟" }
+      { kind: "left-eye", emoji: "👁️" },
+      { kind: "right-eye", emoji: "👁️" },
+      { kind: "mouth", emoji: "👅" },
+      { kind: "accessory", emoji: "🎀" },
+      { kind: "crown", emoji: "🐟" }
     ]
   },
   {
     face: "🐻",
     parts: [
-      { kind: "eyes", emoji: "👀" },
-      { kind: "nose", emoji: "🍯" },
-      { kind: "bow", emoji: "🧣" },
-      { kind: "sparkle", emoji: "⭐" }
+      { kind: "left-eye", emoji: "👁️" },
+      { kind: "right-eye", emoji: "👁️" },
+      { kind: "mouth", emoji: "🍯" },
+      { kind: "accessory", emoji: "🧣" },
+      { kind: "crown", emoji: "⭐" }
     ]
   },
   {
     face: "👽",
     parts: [
-      { kind: "eyes", emoji: "👁️" },
-      { kind: "nose", emoji: "👄" },
-      { kind: "bow", emoji: "🎩" },
-      { kind: "sparkle", emoji: "🛸" }
+      { kind: "left-eye", emoji: "👁️" },
+      { kind: "right-eye", emoji: "👁️" },
+      { kind: "mouth", emoji: "👄" },
+      { kind: "accessory", emoji: "🎩" },
+      { kind: "crown", emoji: "🛸" }
     ]
   }
 ];
 
-const slotPositions: Record<string, { targetX: number; targetY: number; startX: number; startY: number }> = {
-  eyes: { targetX: 248, targetY: 212, startX: 92, startY: 352 },
-  nose: { targetX: 378, targetY: 212, startX: 222, startY: 352 },
-  bow: { targetX: 312, targetY: 308, startX: 352, startY: 352 },
-  sparkle: { targetX: 314, targetY: 108, startX: 482, startY: 352 }
+const slotPositions: Record<string, { targetX: number; targetY: number }> = {
+  "left-eye": { targetX: 290, targetY: 170 },
+  "right-eye": { targetX: 410, targetY: 170 },
+  "mouth": { targetX: 350, targetY: 230 },
+  "accessory": { targetX: 350, targetY: 290 },
+  "crown": { targetX: 350, targetY: 100 }
 };
+
+const trayStartPositions: { x: number; y: number }[] = [
+  { x: 80, y: 380 },
+  { x: 222, y: 380 },
+  { x: 350, y: 380 },
+  { x: 478, y: 380 },
+  { x: 620, y: 380 }
+];
 
 export function BuddyGame({
   familyMode,
@@ -207,16 +220,17 @@ export function BuddyGame({
 function createBuddyRound(familyMode: FamilyMode, previousFace?: string): BuddyRound {
   const pool = characterBases.filter((base) => base.face !== previousFace);
   const base = pool[Math.floor(Math.random() * pool.length)] ?? characterBases[0];
-  const count = familyMode === "3-5" ? 3 : 4;
+  const count = familyMode === "3-5" ? 4 : 5;
 
   const pieces: BuddyPart[] = base.parts.slice(0, count).map((part, index) => {
     const slot = slotPositions[part.kind];
+    const tray = trayStartPositions[index] ?? trayStartPositions[0];
     return {
       id: `${part.kind}-${Date.now()}-${index}`,
       kind: part.kind,
       emoji: part.emoji,
-      x: slot.startX,
-      y: slot.startY,
+      x: tray.x,
+      y: tray.y,
       targetX: slot.targetX,
       targetY: slot.targetY,
       matched: false

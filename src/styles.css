@@ -1168,7 +1168,7 @@ button {
   left: 50%;
   top: 42%;
   transform: translate(-50%, -50%);
-  font-size: 11rem;
+  font-size: 14rem;
   filter: drop-shadow(0 16px 22px rgba(112, 80, 184, 0.16));
 }
 
@@ -1201,7 +1201,7 @@ button {
   background: rgba(255, 215, 126, 0.52);
 }
 
-.buddy-slot.sparkle {
+.buddy-slot.crown {
   border-radius: 50%;
 }
 
