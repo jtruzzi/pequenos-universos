@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useAudio } from "../audio/useAudio";
 import { StatCard } from "../components/StatCard";
 import { TopBar } from "../components/TopBar";
+import { useCelebration } from "../effects/useCelebration";
 import type { FamilyMode } from "../types";
 
 type CleanPatch = {
@@ -21,7 +23,13 @@ const cleanFriends = [
   { friend: "🦁", accent: "✨" },
   { friend: "🦄", accent: "🌈" },
   { friend: "🐸", accent: "💧" },
-  { friend: "🐻", accent: "⭐" }
+  { friend: "🐻", accent: "⭐" },
+  { friend: "🐼", accent: "🌟" },
+  { friend: "🦊", accent: "💫" },
+  { friend: "🐨", accent: "🍃" },
+  { friend: "🦋", accent: "🌸" },
+  { friend: "🐙", accent: "💧" },
+  { friend: "🐧", accent: "❄️" }
 ];
 
 const patchPositions = [
@@ -43,6 +51,9 @@ export function CleanGame({
   onHome: () => void;
 }) {
   const pointerIdRef = useRef<number | null>(null);
+  const roundCountRef = useRef(0);
+  const audio = useAudio();
+  const celebration = useCelebration();
   const [round, setRound] = useState(() => createCleanRound(familyMode));
   const [revealed, setRevealed] = useState(0);
   const [done, setDone] = useState(false);
@@ -51,6 +62,10 @@ export function CleanGame({
     y: 0,
     visible: false
   });
+
+  useEffect(() => {
+    audio.playMusic("playful");
+  }, []);
 
   useEffect(() => {
     setRound(createCleanRound(familyMode));
@@ -65,6 +80,14 @@ export function CleanGame({
 
     setDone(true);
     setRevealed((current) => current + 1);
+    roundCountRef.current += 1;
+
+    if (roundCountRef.current % 5 === 0) {
+      celebration.megaCelebrate();
+    } else {
+      celebration.celebrate();
+    }
+
     const timer = window.setTimeout(() => {
       setRound(createCleanRound(familyMode, round.friend));
       setDone(false);
@@ -80,9 +103,8 @@ export function CleanGame({
     const y = event.clientY - boardRect.top;
 
     setSponge({ x, y, visible: true });
-    setRound((current) => ({
-      ...current,
-      patches: current.patches.map((patch) => {
+    setRound((current) => {
+      const updatedPatches = current.patches.map((patch) => {
         const centerX = patch.x + patch.size / 2;
         const centerY = patch.y + patch.size / 2;
         const distance = Math.hypot(x - centerX, y - centerY);
@@ -91,12 +113,20 @@ export function CleanGame({
           return patch;
         }
 
+        const newLevel = Math.max(0, patch.level - 28);
+
+        if (newLevel === 0 && patch.level > 0) {
+          audio.play("chime");
+        }
+
         return {
           ...patch,
-          level: Math.max(0, patch.level - 28)
+          level: newLevel
         };
-      })
-    }));
+      });
+
+      return { ...current, patches: updatedPatches };
+    });
   };
 
   const beginScrub = (event: PointerEvent<HTMLDivElement>) => {
@@ -130,6 +160,8 @@ export function CleanGame({
         title="Limpia y Descubre"
         subtitle="Pasa el dedo por las manchas para dejar al amiguito brillando"
         onHome={onHome}
+        muted={audio.muted}
+        onToggleMute={audio.toggleMute}
       />
 
       <div className="game-layout">
@@ -173,6 +205,7 @@ export function CleanGame({
             ) : null}
 
             {done ? <div className="round-chip">Quedo brillante</div> : null}
+            {celebration.overlay}
           </div>
         </div>
 
@@ -199,8 +232,8 @@ function createCleanRound(familyMode: FamilyMode, previousFriend?: string): Clea
     accent: base.accent,
     patches: patchPositions.slice(0, count).map((patch, index) => ({
       id: index,
-      x: patch.x,
-      y: patch.y,
+      x: patch.x + Math.round((Math.random() - 0.5) * 60),
+      y: patch.y + Math.round((Math.random() - 0.5) * 60),
       size: patch.size,
       level: 100
     }))
