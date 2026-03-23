@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useAudio } from "../audio/useAudio";
 import { StatCard } from "../components/StatCard";
 import { TopBar } from "../components/TopBar";
-import { starterSymbols } from "../data/playgrounds";
+import { randomPack } from "../data/memoryPacks";
+import { useCelebration } from "../effects/useCelebration";
 import type { FamilyMode, MemoryTile } from "../types";
 
 export function MemoryGame({
@@ -15,11 +17,19 @@ export function MemoryGame({
   onHome: () => void;
   onWin: () => void;
 }) {
-  const pairCount = familyMode === "3-5" ? 16 : 20;
+  const pairCount = familyMode === "3-5" ? 8 : 10;
   const [tiles, setTiles] = useState<MemoryTile[]>(() => makeBoard(pairCount));
   const [selected, setSelected] = useState<number[]>([]);
   const [turns, setTurns] = useState(0);
   const [roundWon, setRoundWon] = useState(false);
+  const roundCountRef = useRef(0);
+
+  const audio = useAudio();
+  const celebration = useCelebration();
+
+  useEffect(() => {
+    audio.playMusic("calm");
+  }, []);
 
   useEffect(() => {
     setTiles(makeBoard(pairCount));
@@ -42,6 +52,7 @@ export function MemoryGame({
     }
 
     if (first.symbol === second.symbol) {
+      audio.play("chime");
       const timer = window.setTimeout(() => {
         setTiles((current) =>
           current.map((tile) =>
@@ -54,6 +65,7 @@ export function MemoryGame({
       return () => window.clearTimeout(timer);
     }
 
+    audio.play("buzz");
     const timer = window.setTimeout(() => {
       setTiles((current) =>
         current.map((tile) =>
@@ -78,6 +90,13 @@ export function MemoryGame({
       return;
     }
 
+    roundCountRef.current += 1;
+    if (roundCountRef.current % 5 === 0) {
+      celebration.megaCelebrate();
+    } else {
+      celebration.celebrate();
+    }
+
     const timer = window.setTimeout(() => {
       setTiles(makeBoard(pairCount));
       setSelected([]);
@@ -94,10 +113,13 @@ export function MemoryGame({
         title="Parejas del Bosque"
         subtitle="Un montón de cartas, iconos gigantes y ronda nueva al terminar"
         onHome={onHome}
+        muted={audio.muted}
+        onToggleMute={audio.toggleMute}
       />
 
       <div className="game-layout">
         <div className="play-panel">
+          {celebration.overlay}
           <div className={`memory-grid memory-grid-${pairCount} ${roundWon ? "round-won" : ""}`}>
             {tiles.map((tile) => (
               <button
@@ -108,6 +130,7 @@ export function MemoryGame({
                     return;
                   }
 
+                  audio.play("pop");
                   setTiles((current) =>
                     current.map((entry) =>
                       entry.id === tile.id ? { ...entry, flipped: true } : entry
@@ -145,7 +168,7 @@ export function MemoryGame({
 }
 
 function makeBoard(pairCount: number) {
-  const chosen = starterSymbols.slice(0, pairCount);
+  const chosen = randomPack().symbols.slice(0, pairCount);
   return [...chosen, ...chosen]
     .map((symbol, index) => ({
       id: index + Math.random(),
