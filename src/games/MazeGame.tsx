@@ -380,7 +380,7 @@ export function MazeGame({
   return (
     <section className="play-screen maze-screen">
       <TopBar
-        title="Caminitos Magicos"
+        title="Caminitos Mágicos"
         subtitle="Agarra la pieza y llevala hasta el premio sin tocar los bordes"
         onHome={onHome}
         muted={audio.muted}

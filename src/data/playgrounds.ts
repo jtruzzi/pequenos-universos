@@ -9,7 +9,7 @@ export const playgroundCards: PlaygroundCard[] = [
     description: "Encontrar dibujitos grandes escondidos en escenas amables y llenas de color.",
     age: "ideal desde los 3",
     colors: ["#ffd587", "#97dcff"],
-    growthNote: "Después puede crecer a escenas temáticas, pistas suaves y busquedas cooperativas."
+    growthNote: "Después puede crecer a escenas temáticas, pistas suaves y búsquedas cooperativas."
   },
   {
     id: "clean",
@@ -44,7 +44,7 @@ export const playgroundCards: PlaygroundCard[] = [
   {
     id: "maze",
     emoji: "🌀",
-    name: "Caminitos Magicos",
+    name: "Caminitos Mágicos",
     strap: "Arrastrar con cuidado",
     description: "Lleva la pieza por el sendero sin tocar los bordes para practicar control fino.",
     age: "ideal desde los 4",

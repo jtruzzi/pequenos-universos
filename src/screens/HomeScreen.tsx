@@ -134,7 +134,7 @@ export function HomeScreen({
       <section className="roadmap">
         <div className="roadmap-copy">
           <p className="eyebrow">Base para crecer</p>
-          <h2>Esto ya nacio como plataforma, no como demo.</h2>
+          <h2>Esto ya nació como plataforma, no como demo.</h2>
           <p>
             Podemos sumar cuentos interactivos, dibujo libre, letras, música, misiones en grupo y
             perfiles por familia sin rehacer toda la app.
