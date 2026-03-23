@@ -136,16 +136,19 @@ export function SortingGame({
 
 function createRound(familyMode: FamilyMode): Piece[] {
   const count = familyMode === "3-5" ? 3 : 5;
-  const kinds = shapeOrder.slice(0, count);
-  const pieceStartX = count === 3 ? 135 : 80;
+  const shuffled = [...shapeOrder].sort(() => Math.random() - 0.5);
+  const kinds = shuffled.slice(0, count);
+
+  const stageWidth = 700;
+  const spacing = stageWidth / (count + 1);
 
   return kinds.map((kind, index) => ({
     id: `${kind}-${Date.now()}-${index}`,
     kind,
-    x: pieceStartX + index * 135,
-    y: 300 + (index % 2) * 12,
-    targetX: 120 + index * 170,
-    targetY: 110 + (index % 2) * 90,
+    x: spacing * (index + 1) - 46 + (Math.random() - 0.5) * 30,
+    y: 280 + (Math.random() - 0.5) * 40,
+    targetX: spacing * (index + 1) - 46,
+    targetY: 100 + (index % 2) * 60,
     matched: false
   }));
 }
