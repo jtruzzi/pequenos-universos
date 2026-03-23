@@ -45,6 +45,7 @@ export function FeedingGame({
   const { glowingTargetIds, handlers } = useSnapDrag({
     pieces: pieces as unknown as SnapPiece[],
     setPieces: setPieces as any,
+    snapRadius: 50,
     onSnap: () => audio.play("chime")
   });
 
@@ -106,7 +107,7 @@ export function FeedingGame({
                 <div
                   key={`friend-${piece.id}`}
                   className={`friend-card ${piece.matched ? "fed" : ""} ${glowingTargetIds.has(piece.id) ? "proximity" : ""}`}
-                  style={{ left: piece.targetX - 38, top: piece.targetY - 82 }}
+                  style={{ left: piece.targetX - 9, top: piece.targetY - 40 }}
                 >
                   <span className="friend-request">{piece.emoji}</span>
                   <span className="friend-face">{piece.matched ? "😊" : piece.friendEmoji}</span>
@@ -151,16 +152,23 @@ function createFeedingRound(familyMode: FamilyMode): FoodPiece[] {
   const count = familyMode === "3-5" ? 3 : 4;
   const shuffled = [...foodPairs].sort(() => Math.random() - 0.5);
   const selected = shuffled.slice(0, count);
-  const spacing = 600 / (count + 1);
+
+  // Use percentage-based spacing so it adapts to any stage width.
+  // Friends sit in the top half (~y 160), food in the bottom half (~y 400).
+  const positions = count === 3
+    ? [0.2, 0.5, 0.8]
+    : [0.15, 0.38, 0.62, 0.85];
 
   return selected.map((pair, index) => ({
     id: `${pair.emoji}-${Date.now()}-${index}`,
     emoji: pair.emoji,
     friendEmoji: pair.friendEmoji,
-    x: 60 + spacing * (index + 1) - 40,
-    y: 372,
-    targetX: 60 + spacing * (index + 1) - 40,
-    targetY: 240,
+    // Pixel coords anchored to a 700px virtual width for generous spacing
+    // on any stage size. The -42 centers the 84px food piece on each position.
+    x: Math.round(positions[index] * 700) - 42,
+    y: 400,
+    targetX: Math.round(positions[index] * 700) - 42,
+    targetY: 160,
     matched: false
   }));
 }
