@@ -1,21 +1,24 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useState } from "react";
+import { useAudio } from "../audio/useAudio";
 import { StatCard } from "../components/StatCard";
 import { TopBar } from "../components/TopBar";
-import type { FamilyMode } from "../types";
+import { useCelebration } from "../effects/useCelebration";
+import { useSnapDrag } from "../hooks/useSnapDrag";
+import type { FamilyMode, SnapPiece } from "../types";
 
-type PieceKind = "circle" | "square" | "triangle" | "star";
+type PieceKind = "circle" | "square" | "triangle" | "star" | "hexagon" | "heart";
 
 type Piece = {
   id: string;
   kind: PieceKind;
   x: number;
   y: number;
-  homeX: number;
-  homeY: number;
+  targetX: number;
+  targetY: number;
   matched: boolean;
 };
 
-const shapeOrder: PieceKind[] = ["circle", "square", "triangle", "star"];
+const shapeOrder: PieceKind[] = ["circle", "square", "triangle", "star", "hexagon", "heart"];
 
 export function SortingGame({
   familyMode,
@@ -24,12 +27,22 @@ export function SortingGame({
   familyMode: FamilyMode;
   onHome: () => void;
 }) {
-  const pointerIdRef = useRef<number | null>(null);
-  const dragIdRef = useRef<string | null>(null);
-  const offsetRef = useRef({ x: 0, y: 0 });
-  const [pieces, setPieces] = useState(() => createRound(familyMode));
+  const [pieces, setPieces] = useState<Piece[]>(() => createRound(familyMode));
   const [rounds, setRounds] = useState(0);
   const [feedback, setFeedback] = useState<"win" | null>(null);
+
+  const audio = useAudio();
+  const celebration = useCelebration();
+
+  const { activeDragId, glowingTargetIds, handlers } = useSnapDrag({
+    pieces: pieces as SnapPiece[],
+    setPieces: setPieces as any,
+    onSnap: () => audio.play("chime")
+  });
+
+  useEffect(() => {
+    audio.playMusic("cheerful");
+  }, []);
 
   useEffect(() => {
     setPieces(createRound(familyMode));
@@ -41,8 +54,16 @@ export function SortingGame({
       return;
     }
 
-    setRounds((count) => count + 1);
+    const nextRound = rounds + 1;
+    setRounds(nextRound);
     setFeedback("win");
+
+    if (nextRound % 5 === 0) {
+      celebration.megaCelebrate();
+    } else {
+      celebration.celebrate();
+    }
+
     const timer = window.setTimeout(() => {
       setPieces(createRound(familyMode));
       setFeedback(null);
@@ -51,88 +72,31 @@ export function SortingGame({
     return () => window.clearTimeout(timer);
   }, [familyMode, pieces]);
 
-  const beginDrag = (event: PointerEvent<HTMLButtonElement>, piece: Piece) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    pointerIdRef.current = event.pointerId;
-    dragIdRef.current = piece.id;
-    offsetRef.current = {
-      x: event.clientX - rect.left,
-      y: event.clientY - rect.top
-    };
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-
-  const moveDrag = (event: PointerEvent<HTMLDivElement>) => {
-    if (!pointerIdRef.current || pointerIdRef.current !== event.pointerId || !dragIdRef.current) {
-      return;
-    }
-
-    const boardRect = event.currentTarget.getBoundingClientRect();
-    const nextX = event.clientX - boardRect.left - offsetRef.current.x;
-    const nextY = event.clientY - boardRect.top - offsetRef.current.y;
-
-    setPieces((current) =>
-      current.map((piece) =>
-        piece.id === dragIdRef.current
-          ? {
-              ...piece,
-              x: clamp(nextX, 12, boardRect.width - 108),
-              y: clamp(nextY, 12, boardRect.height - 108)
-            }
-          : piece
-      )
-    );
-  };
-
-  const endDrag = (event: PointerEvent<HTMLDivElement>) => {
-    if (!pointerIdRef.current || pointerIdRef.current !== event.pointerId || !dragIdRef.current) {
-      return;
-    }
-
-    const currentId = dragIdRef.current;
-    setPieces((current) =>
-      current.map((piece) => {
-        if (piece.id !== currentId) {
-          return piece;
-        }
-
-        const nearHome =
-          Math.abs(piece.x - piece.homeX) < 40 &&
-          Math.abs(piece.y - piece.homeY) < 40;
-
-        if (nearHome) {
-          return { ...piece, x: piece.homeX, y: piece.homeY, matched: true };
-        }
-
-        return piece;
-      })
-    );
-
-    pointerIdRef.current = null;
-    dragIdRef.current = null;
-  };
-
   return (
     <section className="play-screen sorting-screen">
       <TopBar
         title="Casitas de Formas"
         subtitle="Lleva cada forma a su casita del mismo dibujo"
         onHome={onHome}
+        muted={audio.muted}
+        onToggleMute={audio.toggleMute}
       />
 
       <div className="game-layout">
         <div className="play-panel sort-panel">
           <div
             className={`sort-stage ${feedback === "win" ? "win" : ""}`}
-            onPointerMove={moveDrag}
-            onPointerUp={endDrag}
-            onPointerCancel={endDrag}
+            onPointerMove={handlers.onPointerMove}
+            onPointerUp={handlers.onPointerUp}
+            onPointerCancel={handlers.onPointerCancel}
           >
+            {celebration.overlay}
+
             {pieces.map((piece) => (
               <div
                 key={`home-${piece.id}`}
-                className={`sort-home ${piece.kind} ${piece.matched ? "matched" : ""}`}
-                style={{ left: piece.homeX, top: piece.homeY }}
+                className={`sort-home ${piece.kind} ${piece.matched ? "matched" : ""} ${glowingTargetIds.has(piece.id) ? "proximity" : ""}`}
+                style={{ left: piece.targetX, top: piece.targetY }}
               >
                 {renderShape(piece.kind)}
               </div>
@@ -141,9 +105,12 @@ export function SortingGame({
             {pieces.map((piece) => (
               <button
                 key={piece.id}
-                className={`sort-piece ${piece.kind} ${piece.matched ? "matched" : ""}`}
+                className={`sort-piece ${piece.kind} ${piece.matched ? "matched" : ""} ${activeDragId === piece.id ? "dragging" : ""}`}
                 style={{ left: piece.x, top: piece.y }}
-                onPointerDown={(event) => beginDrag(event, piece)}
+                onPointerDown={(e) => {
+                  audio.play("whoosh");
+                  handlers.onPointerDown(e as any, piece as SnapPiece);
+                }}
                 disabled={piece.matched}
               >
                 {renderShape(piece.kind)}
@@ -167,8 +134,8 @@ export function SortingGame({
   );
 }
 
-function createRound(familyMode: FamilyMode) {
-  const count = familyMode === "3-5" ? 3 : 4;
+function createRound(familyMode: FamilyMode): Piece[] {
+  const count = familyMode === "3-5" ? 3 : 5;
   const kinds = shapeOrder.slice(0, count);
   const pieceStartX = count === 3 ? 135 : 80;
 
@@ -177,8 +144,8 @@ function createRound(familyMode: FamilyMode) {
     kind,
     x: pieceStartX + index * 135,
     y: 300 + (index % 2) * 12,
-    homeX: 120 + index * 170,
-    homeY: 110 + (index % 2) * 90,
+    targetX: 120 + index * 170,
+    targetY: 110 + (index % 2) * 90,
     matched: false
   }));
 }
@@ -193,9 +160,9 @@ function renderShape(kind: PieceKind) {
       return <span>▲</span>;
     case "star":
       return <span>★</span>;
+    case "hexagon":
+      return <span>⬡</span>;
+    case "heart":
+      return <span>♥</span>;
   }
-}
-
-function clamp(value: number, min: number, max: number) {
-  return Math.max(min, Math.min(max, value));
 }
