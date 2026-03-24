@@ -16,9 +16,7 @@ if ("caches" in window) {
       "/jigsaw-princess.jpg",
       "/jigsaw-unicorns.jpg",
       "/jigsaw-frozen.jpg",
-      "/jigsaw-kpop.jpg",
-      "/jigsaw-1.jpg",
-      "/jigsaw-2.jpg"
+      "/jigsaw-kpop.jpg"
     ];
     cache.keys().then((keys) => {
       const cached = new Set(keys.map((k) => new URL(k.url).pathname));

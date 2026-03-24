@@ -21,9 +21,7 @@ const IMAGES: JigsawImage[] = [
   { src: "/jigsaw-princess.jpg", ratio: 1536 / 1024 },
   { src: "/jigsaw-unicorns.jpg", ratio: 1536 / 1024 },
   { src: "/jigsaw-frozen.jpg", ratio: 1536 / 1024 },
-  { src: "/jigsaw-kpop.jpg", ratio: 1536 / 1024 },
-  { src: "/jigsaw-1.jpg", ratio: 1024 / 1536 },
-  { src: "/jigsaw-2.jpg", ratio: 1024 / 1536 }
+  { src: "/jigsaw-kpop.jpg", ratio: 1536 / 1024 }
 ];
 
 function randomImage(previous?: string): JigsawImage {
@@ -113,11 +111,9 @@ export function JigsawGame({
     return () => window.removeEventListener("resize", measure);
   }, []);
 
-  // Board must leave room on sides for pieces
-  // Each side needs at least (boardW/cols) + padding for one column of pieces
-  const isLandscape = image.ratio < 1;
-  const maxBoardW = stageSize.w * (isLandscape ? 0.50 : 0.42);
-  const maxBoardH = stageSize.h * 0.92;
+  // Board fills most of the height, leaves room on sides for pieces
+  const maxBoardW = stageSize.w * 0.55;
+  const maxBoardH = stageSize.h * 0.95;
   // Pick the smaller constraint
   const boardW = Math.min(maxBoardW, maxBoardH / image.ratio);
   const boardH = boardW * image.ratio;
