@@ -15,8 +15,13 @@ type JigsawPiece = {
   matched: boolean;
 };
 
-const IMAGE_SRC = "/jigsaw-princess.png";
+const IMAGES = ["/jigsaw-princess.png", "/jigsaw-unicorns.png"];
 const IMAGE_RATIO = 1536 / 1024; // h/w = 1.5
+
+function randomImage(previous?: string): string {
+  const pool = IMAGES.filter((src) => src !== previous);
+  return pool[Math.floor(Math.random() * pool.length)] ?? IMAGES[0];
+}
 
 function createPuzzle(
   cols: number,
@@ -75,6 +80,8 @@ export function JigsawGame({
   const cols = familyMode === "3-5" ? 3 : 4;
   const rows = familyMode === "3-5" ? 4 : 6;
 
+  const [imageSrc, setImageSrc] = useState(() => randomImage());
+
   // Stage dimensions — we'll measure from DOM
   const [stageSize, setStageSize] = useState({ w: 800, h: 500 });
 
@@ -130,6 +137,7 @@ export function JigsawGame({
     }
 
     const timer = window.setTimeout(() => {
+      setImageSrc((prev) => randomImage(prev));
       setPieces(createPuzzle(cols, rows, boardW, boardH, offsetX, offsetY, stageSize.w, stageSize.h));
       setDone(false);
     }, 2500);
@@ -217,7 +225,7 @@ export function JigsawGame({
                 top: offsetY,
                 width: boardW,
                 height: boardH,
-                backgroundImage: `url(${IMAGE_SRC})`,
+                backgroundImage: `url(${imageSrc})`,
                 backgroundSize: `${boardW}px ${boardH}px`
               }}
             />
@@ -236,7 +244,7 @@ export function JigsawGame({
                   "--bg-y": `-${piece.row * pieceH}px`,
                   "--bg-w": `${boardW}px`,
                   "--bg-h": `${boardH}px`,
-                  backgroundImage: `url(${IMAGE_SRC})`,
+                  backgroundImage: `url(${imageSrc})`,
                   backgroundPosition: `var(--bg-x) var(--bg-y)`,
                   backgroundSize: `var(--bg-w) var(--bg-h)`
                 } as CSSProperties}
