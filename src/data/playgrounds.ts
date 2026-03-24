@@ -41,6 +41,16 @@ export const playgroundCards: PlaygroundCard[] = [
     colors: ["#ffc388", "#8fdcff"],
     growthNote: "Después puede crecer a llaves, puertas, curvas más finas y recorridos temáticos."
   },
+  {
+    id: "jigsaw",
+    emoji: "🧩",
+    name: "Rompecabezas",
+    strap: "Armar la imagen pieza a pieza",
+    description: "Arrastrá cada pieza a su lugar para completar la imagen de la princesa.",
+    age: "ideal desde los 4",
+    colors: ["#ffb8e0", "#b8d4ff"],
+    growthNote: "Después puede crecer a más piezas, nuevas imágenes y niveles más difíciles."
+  }
 ];
 
 export const starterSymbols = [

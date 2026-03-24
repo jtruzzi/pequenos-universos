@@ -4,6 +4,7 @@ import { SearchGame } from "./games/SearchGame";
 import { MemoryGame } from "./games/MemoryGame";
 import { DrawingGame } from "./games/DrawingGame";
 import { MazeGame } from "./games/MazeGame";
+import { JigsawGame } from "./games/JigsawGame";
 import { usePersistentState } from "./hooks/usePersistentState";
 import { HomeScreen } from "./screens/HomeScreen";
 import type { PlaygroundId, PlaygroundProgress } from "./types";
@@ -88,6 +89,10 @@ function AppContent() {
 
       {screen === "maze" ? (
         <MazeGame familyMode={progress.familyMode} onHome={() => setScreen("home")} />
+      ) : null}
+
+      {screen === "jigsaw" ? (
+        <JigsawGame familyMode={progress.familyMode} onHome={() => setScreen("home")} />
       ) : null}
 
     </div>
