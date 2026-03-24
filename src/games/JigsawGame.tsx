@@ -37,28 +37,54 @@ function createPuzzle(
   const pieceH = boardH / rows;
   const pieces: JigsawPiece[] = [];
 
+  const totalPieces = cols * rows;
+  const leftMargin = offsetX;
+  const rightMargin = stageW - offsetX - boardW;
+
+  // Stack pieces in columns on left and right sides
+  // Split pieces roughly half-and-half between sides
+  const leftCount = Math.ceil(totalPieces / 2);
+  const rightCount = totalPieces - leftCount;
+
+  // Calculate how many fit per column on each side
+  const leftColsAvail = Math.max(1, Math.floor(leftMargin / (pieceW + 4)));
+  const rightColsAvail = Math.max(1, Math.floor(rightMargin / (pieceW + 4)));
+  const leftRowsPerCol = Math.ceil(leftCount / leftColsAvail);
+  const rightRowsPerCol = Math.ceil(rightCount / rightColsAvail);
+
+  let pieceIndex = 0;
+
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
       const targetX = offsetX + col * pieceW;
       const targetY = offsetY + row * pieceH;
 
-      // Scatter pieces around the stage, avoiding the board area
       let x: number;
       let y: number;
-      const side = Math.random();
-      if (side < 0.5) {
-        // Left side
-        x = Math.random() * (offsetX - pieceW - 10);
-        y = Math.random() * (stageH - pieceH);
+
+      if (pieceIndex < leftCount) {
+        // Place on left side in a neat grid
+        const li = pieceIndex;
+        const lCol = li % leftColsAvail;
+        const lRow = Math.floor(li / leftColsAvail);
+        const ySpacing = Math.min(pieceH + 4, (stageH - 8) / leftRowsPerCol);
+        x = 4 + lCol * (pieceW + 4);
+        y = 4 + lRow * ySpacing;
       } else {
-        // Right side
-        x = offsetX + boardW + 10 + Math.random() * (stageW - offsetX - boardW - pieceW - 10);
-        y = Math.random() * (stageH - pieceH);
+        // Place on right side in a neat grid
+        const ri = pieceIndex - leftCount;
+        const rCol = ri % rightColsAvail;
+        const rRow = Math.floor(ri / rightColsAvail);
+        const ySpacing = Math.min(pieceH + 4, (stageH - 8) / rightRowsPerCol);
+        x = offsetX + boardW + 4 + rCol * (pieceW + 4);
+        y = 4 + rRow * ySpacing;
       }
+
       x = Math.max(4, Math.min(x, stageW - pieceW - 4));
       y = Math.max(4, Math.min(y, stageH - pieceH - 4));
 
       pieces.push({ id: row * cols + col, col, row, x, y, targetX, targetY, matched: false });
+      pieceIndex++;
     }
   }
 
@@ -97,9 +123,12 @@ export function JigsawGame({
     return () => window.removeEventListener("resize", measure);
   }, []);
 
-  // Board fills height, centered horizontally
-  const boardH = stageSize.h * 0.92;
-  const boardW = boardH / IMAGE_RATIO;
+  // Board must leave at least 25% of stage width on each side for pieces
+  const maxBoardW = stageSize.w * 0.48;
+  const maxBoardH = stageSize.h * 0.92;
+  // Pick the smaller constraint
+  const boardW = Math.min(maxBoardW, maxBoardH / IMAGE_RATIO);
+  const boardH = boardW * IMAGE_RATIO;
   const offsetX = (stageSize.w - boardW) / 2;
   const offsetY = (stageSize.h - boardH) / 2;
   const pieceW = boardW / cols;
@@ -178,21 +207,26 @@ export function JigsawGame({
   const handlePointerUp = (e: PointerEvent<HTMLDivElement>) => {
     if (pointerIdRef.current !== e.pointerId || dragIdRef.current === null) return;
     const currentId = dragIdRef.current;
-    const snapDist = Math.max(pieceW, pieceH) * 0.35;
+    const snapDist = Math.max(pieceW, pieceH) * 0.6;
 
-    setPieces((current) =>
-      current.map((p) => {
-        if (p.id !== currentId) return p;
-        const near =
-          Math.abs(p.x - p.targetX) < snapDist &&
-          Math.abs(p.y - p.targetY) < snapDist;
-        if (near) {
-          audio.play("chime");
-          return { ...p, x: p.targetX, y: p.targetY, matched: true };
-        }
-        return p;
-      })
-    );
+    setPieces((current) => {
+      const dragged = current.find((p) => p.id === currentId);
+      if (!dragged || dragged.matched) return current;
+
+      // Check if close to its own target
+      const nearOwn =
+        Math.abs(dragged.x - dragged.targetX) < snapDist &&
+        Math.abs(dragged.y - dragged.targetY) < snapDist;
+
+      if (nearOwn) {
+        audio.play("chime");
+        return current.map((p) =>
+          p.id === currentId ? { ...p, x: p.targetX, y: p.targetY, matched: true } : p
+        );
+      }
+
+      return current;
+    });
 
     pointerIdRef.current = null;
     dragIdRef.current = null;
