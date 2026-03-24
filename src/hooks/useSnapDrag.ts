@@ -47,7 +47,9 @@ export function useSnapDrag({
       dragIdRef.current = piece.id;
       offsetRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top };
       setActiveDragId(piece.id);
-      e.currentTarget.setPointerCapture(e.pointerId);
+      // Don't setPointerCapture on the piece button — pointer move/up handlers
+      // are on the stage container, which needs to receive the events directly.
+      e.preventDefault();
     },
     []
   );

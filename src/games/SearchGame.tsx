@@ -372,14 +372,41 @@ export function SearchGame({
   );
 }
 
+const fillerEmojis = [
+  "🌸", "🍀", "🎵", "💫", "🧲", "🪁", "🎯", "🏀", "🎪", "🌍",
+  "🦩", "🦔", "🐿️", "🦨", "🐝", "🪲", "🌵", "🍂", "🪨", "🎭",
+  "🧊", "🫧", "📦", "🎸", "🪗", "🎺", "🥨", "🫑", "🥥", "🍄"
+];
+
 function createSearchRound(familyMode: FamilyMode, previousSceneId?: string) {
   const pool = searchScenes.filter((scene) => scene.id !== previousSceneId);
   const scene = pool[Math.floor(Math.random() * pool.length)] ?? searchScenes[0];
   const targetCount = familyMode === "3-5" ? 3 : 4;
   const targets = shuffle(scene.objects).slice(0, targetCount);
 
+  const usedEmojis = new Set(scene.objects.map((o) => o.emoji));
+  const extraCount = 14;
+  const extras: SearchObject[] = [];
+  const availableFillers = fillerEmojis.filter((e) => !usedEmojis.has(e));
+
+  for (let i = 0; i < extraCount; i++) {
+    const emoji = availableFillers[i % availableFillers.length];
+    extras.push({
+      id: `filler-${i}`,
+      emoji,
+      x: 80 + Math.random() * 620,
+      y: 100 + Math.random() * 300,
+      size: 50 + Math.random() * 16
+    });
+  }
+
+  const expandedScene = {
+    ...scene,
+    objects: shuffle([...scene.objects, ...extras])
+  };
+
   return {
-    scene,
+    scene: expandedScene,
     targets
   };
 }
