@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Sky } from "./components/Sky";
 import { SearchGame } from "./games/SearchGame";
 import { MemoryGame } from "./games/MemoryGame";
@@ -30,26 +30,10 @@ function App() {
 function AppContent() {
   const audio = useAudio();
   const [screen, setScreen] = useState<PlaygroundId>("home");
-  const [showInstallHint, setShowInstallHint] = usePersistentState(
-    "pequenos-universos-install-hint",
-    true
-  );
   const [progress, setProgress] = usePersistentState<PlaygroundProgress>(
     "pequenos-universos-progress",
     initialProgress
   );
-
-  useEffect(() => {
-    if (window.sessionStorage.getItem("pequenos-universos-session-seen") === "1") {
-      return;
-    }
-
-    window.sessionStorage.setItem("pequenos-universos-session-seen", "1");
-    setProgress((current) => ({
-      ...current,
-      sessionsStarted: current.sessionsStarted + 1
-    }));
-  }, [setProgress]);
 
   const openPlayground = (next: PlaygroundId) => {
     if (next === "home") {
@@ -79,20 +63,7 @@ function AppContent() {
       </button>
 
       {screen === "home" ? (
-        <div className="home-scroll">
-          <HomeScreen
-            progress={progress}
-            setFamilyMode={(familyMode) =>
-              setProgress((current) => ({
-                ...current,
-                familyMode
-              }))
-            }
-            openPlayground={openPlayground}
-            showInstallHint={showInstallHint}
-            dismissInstallHint={() => setShowInstallHint(false)}
-          />
-        </div>
+        <HomeScreen openPlayground={openPlayground} />
       ) : null}
 
       {screen === "search" ? (
