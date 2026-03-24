@@ -18,12 +18,12 @@ type JigsawPiece = {
 type JigsawImage = { src: string; ratio: number };
 
 const IMAGES: JigsawImage[] = [
-  { src: "/jigsaw-princess.png", ratio: 1536 / 1024 },
-  { src: "/jigsaw-unicorns.png", ratio: 1536 / 1024 },
-  { src: "/jigsaw-frozen.png", ratio: 1536 / 1024 },
-  { src: "/jigsaw-kpop.png", ratio: 1536 / 1024 },
-  { src: "/jigsaw-1.png", ratio: 1024 / 1536 },
-  { src: "/jigsaw-2.png", ratio: 1024 / 1536 }
+  { src: "/jigsaw-princess.jpg", ratio: 1536 / 1024 },
+  { src: "/jigsaw-unicorns.jpg", ratio: 1536 / 1024 },
+  { src: "/jigsaw-frozen.jpg", ratio: 1536 / 1024 },
+  { src: "/jigsaw-kpop.jpg", ratio: 1536 / 1024 },
+  { src: "/jigsaw-1.jpg", ratio: 1024 / 1536 },
+  { src: "/jigsaw-2.jpg", ratio: 1024 / 1536 }
 ];
 
 function randomImage(previous?: string): JigsawImage {
