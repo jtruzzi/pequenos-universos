@@ -1172,13 +1172,40 @@ button {
   pointer-events: none;
 }
 
-.buddy-body {
+.buddy-face {
   position: absolute;
   left: 50%;
-  top: 42%;
+  top: 40%;
   transform: translate(-50%, -50%);
-  font-size: 14rem;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
   filter: drop-shadow(0 16px 22px rgba(112, 80, 184, 0.16));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.buddy-eyes {
+  display: flex;
+  gap: 28px;
+  margin-top: -8px;
+}
+
+.buddy-eye {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2b2142;
+}
+
+.buddy-smile {
+  width: 40px;
+  height: 20px;
+  border-bottom: 4px solid #2b2142;
+  border-radius: 0 0 40px 40px;
 }
 
 .buddy-tray {

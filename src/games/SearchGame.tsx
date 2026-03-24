@@ -374,8 +374,8 @@ export function SearchGame({
 
 const fillerEmojis = [
   "🌸", "🍀", "🎵", "💫", "🧲", "🪁", "🎯", "🏀", "🎪", "🌍",
-  "🦩", "🦔", "🐿️", "🦨", "🐝", "🪲", "🌵", "🍂", "🪨", "🎭",
-  "🧊", "🫧", "📦", "🎸", "🪗", "🎺", "🥨", "🫑", "🥥", "🍄"
+  "🦩", "🦔", "🐿️", "🦨", "🪲", "🌵", "🍂", "🪨", "🎭",
+  "🧊", "📦", "🎸", "🪗", "🎺", "🥨", "🫑", "🥥", "🍄"
 ];
 
 function createSearchRound(familyMode: FamilyMode, previousSceneId?: string) {
@@ -385,18 +385,25 @@ function createSearchRound(familyMode: FamilyMode, previousSceneId?: string) {
   const targets = shuffle(scene.objects).slice(0, targetCount);
 
   const usedEmojis = new Set(scene.objects.map((o) => o.emoji));
-  const extraCount = 14;
-  const extras: SearchObject[] = [];
-  const availableFillers = fillerEmojis.filter((e) => !usedEmojis.has(e));
+  const extraCount = 12;
+  const availableFillers = shuffle(fillerEmojis.filter((e) => !usedEmojis.has(e)));
 
-  for (let i = 0; i < extraCount; i++) {
-    const emoji = availableFillers[i % availableFillers.length];
+  // Collect all occupied positions from the base scene
+  const occupied = scene.objects.map((o) => ({ x: o.x, y: o.y, size: o.size }));
+  const minGap = 70;
+
+  const extras: SearchObject[] = [];
+  for (let i = 0; i < extraCount && i < availableFillers.length; i++) {
+    const pos = findNonOverlappingPosition(occupied, minGap);
+    if (!pos) break;
+    const size = 50 + Math.random() * 14;
+    occupied.push({ x: pos.x, y: pos.y, size });
     extras.push({
       id: `filler-${i}`,
-      emoji,
-      x: 80 + Math.random() * 620,
-      y: 100 + Math.random() * 300,
-      size: 50 + Math.random() * 16
+      emoji: availableFillers[i],
+      x: pos.x,
+      y: pos.y,
+      size
     });
   }
 
@@ -409,6 +416,23 @@ function createSearchRound(familyMode: FamilyMode, previousSceneId?: string) {
     scene: expandedScene,
     targets
   };
+}
+
+function findNonOverlappingPosition(
+  occupied: { x: number; y: number; size: number }[],
+  minGap: number
+): { x: number; y: number } | null {
+  for (let attempt = 0; attempt < 60; attempt++) {
+    const x = 60 + Math.random() * 640;
+    const y = 110 + Math.random() * 290;
+    const overlaps = occupied.some(
+      (o) => Math.abs(x - o.x) < minGap && Math.abs(y - o.y) < minGap
+    );
+    if (!overlaps) {
+      return { x, y };
+    }
+  }
+  return null;
 }
 
 function shuffle<T>(items: T[]) {

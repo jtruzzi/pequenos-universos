@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
 import { Sky } from "./components/Sky";
 import { SearchGame } from "./games/SearchGame";
-import { CleanGame } from "./games/CleanGame";
 import { MemoryGame } from "./games/MemoryGame";
 import { DrawingGame } from "./games/DrawingGame";
 import { MazeGame } from "./games/MazeGame";
-import { SortingGame } from "./games/SortingGame";
 import { BuddyGame } from "./games/BuddyGame";
 import { FeedingGame } from "./games/FeedingGame";
 import { usePersistentState } from "./hooks/usePersistentState";
@@ -93,10 +91,6 @@ function AppContent() {
         <SearchGame familyMode={progress.familyMode} onHome={() => setScreen("home")} />
       ) : null}
 
-      {screen === "clean" ? (
-        <CleanGame familyMode={progress.familyMode} onHome={() => setScreen("home")} />
-      ) : null}
-
       {screen === "memory" ? (
         <MemoryGame
           familyMode={progress.familyMode}
@@ -117,10 +111,6 @@ function AppContent() {
 
       {screen === "maze" ? (
         <MazeGame familyMode={progress.familyMode} onHome={() => setScreen("home")} />
-      ) : null}
-
-      {screen === "sorting" ? (
-        <SortingGame familyMode={progress.familyMode} onHome={() => setScreen("home")} />
       ) : null}
 
       {screen === "buddy" ? (

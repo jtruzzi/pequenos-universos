@@ -166,16 +166,12 @@ function labelForPlayground(id: Exclude<PlaygroundId, "home"> | string) {
   switch (id) {
     case "search":
       return "busca y encuentra";
-    case "clean":
-      return "limpieza";
     case "memory":
       return "parejas";
     case "drawing":
       return "dibujo";
     case "maze":
       return "caminitos";
-    case "sorting":
-      return "formas";
     case "buddy":
       return "amiguitos";
     case "feeding":

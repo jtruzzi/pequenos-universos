@@ -12,16 +12,6 @@ export const playgroundCards: PlaygroundCard[] = [
     growthNote: "Después puede crecer a escenas temáticas, pistas suaves y búsquedas cooperativas."
   },
   {
-    id: "clean",
-    emoji: "🧽",
-    name: "Limpia y Descubre",
-    strap: "Pasar el dedo y revelar",
-    description: "Limpiar manchas grandes para descubrir amiguitos, tesoros y sorpresas abajo.",
-    age: "ideal desde los 3",
-    colors: ["#ffe09b", "#8fe2d4"],
-    growthNote: "Después puede crecer a espuma, ventanas, nieve, barro y escenas para revelar."
-  },
-  {
     id: "memory",
     emoji: "🐻",
     name: "Parejas del Bosque",
@@ -50,16 +40,6 @@ export const playgroundCards: PlaygroundCard[] = [
     age: "ideal desde los 4",
     colors: ["#ffc388", "#8fdcff"],
     growthNote: "Después puede crecer a llaves, puertas, curvas más finas y recorridos temáticos."
-  },
-  {
-    id: "sorting",
-    emoji: "🔷",
-    name: "Casitas de Formas",
-    strap: "Mover y encastrar",
-    description: "Lleva cada figura a su casita para practicar mano, vista y forma.",
-    age: "ideal desde los 3",
-    colors: ["#ffcb85", "#96e3b3"],
-    growthNote: "Después puede crecer a colores, letras, categorías y más piezas a la vez."
   },
   {
     id: "buddy",
