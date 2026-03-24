@@ -15,11 +15,19 @@ type JigsawPiece = {
   matched: boolean;
 };
 
-const IMAGES = ["/jigsaw-princess.png", "/jigsaw-unicorns.png"];
-const IMAGE_RATIO = 1536 / 1024; // h/w = 1.5
+type JigsawImage = { src: string; ratio: number };
 
-function randomImage(previous?: string): string {
-  const pool = IMAGES.filter((src) => src !== previous);
+const IMAGES: JigsawImage[] = [
+  { src: "/jigsaw-princess.png", ratio: 1536 / 1024 },
+  { src: "/jigsaw-unicorns.png", ratio: 1536 / 1024 },
+  { src: "/jigsaw-frozen.png", ratio: 1536 / 1024 },
+  { src: "/jigsaw-kpop.png", ratio: 1536 / 1024 },
+  { src: "/jigsaw-1.png", ratio: 1024 / 1536 },
+  { src: "/jigsaw-2.png", ratio: 1024 / 1536 }
+];
+
+function randomImage(previous?: string): JigsawImage {
+  const pool = IMAGES.filter((img) => img.src !== previous);
   return pool[Math.floor(Math.random() * pool.length)] ?? IMAGES[0];
 }
 
@@ -106,7 +114,7 @@ export function JigsawGame({
   const cols = familyMode === "3-5" ? 3 : 4;
   const rows = familyMode === "3-5" ? 4 : 6;
 
-  const [imageSrc, setImageSrc] = useState(() => randomImage());
+  const [image, setImage] = useState(() => randomImage());
 
   // Stage dimensions — we'll measure from DOM
   const [stageSize, setStageSize] = useState({ w: 800, h: 500 });
@@ -123,12 +131,13 @@ export function JigsawGame({
     return () => window.removeEventListener("resize", measure);
   }, []);
 
-  // Board must leave at least 25% of stage width on each side for pieces
-  const maxBoardW = stageSize.w * 0.48;
+  // Board must leave room on sides for pieces
+  const isLandscape = image.ratio < 1;
+  const maxBoardW = stageSize.w * (isLandscape ? 0.55 : 0.48);
   const maxBoardH = stageSize.h * 0.92;
   // Pick the smaller constraint
-  const boardW = Math.min(maxBoardW, maxBoardH / IMAGE_RATIO);
-  const boardH = boardW * IMAGE_RATIO;
+  const boardW = Math.min(maxBoardW, maxBoardH / image.ratio);
+  const boardH = boardW * image.ratio;
   const offsetX = (stageSize.w - boardW) / 2;
   const offsetY = (stageSize.h - boardH) / 2;
   const pieceW = boardW / cols;
@@ -166,7 +175,7 @@ export function JigsawGame({
     }
 
     const timer = window.setTimeout(() => {
-      setImageSrc((prev) => randomImage(prev));
+      setImage((prev) => randomImage(prev.src));
       setPieces(createPuzzle(cols, rows, boardW, boardH, offsetX, offsetY, stageSize.w, stageSize.h));
       setDone(false);
     }, 2500);
@@ -238,8 +247,6 @@ export function JigsawGame({
         title="Rompecabezas"
         subtitle="Arrastrá cada pieza a su lugar"
         onHome={onHome}
-        muted={audio.muted}
-        onToggleMute={audio.toggleMute}
       />
 
       <div className="game-layout">
@@ -259,7 +266,7 @@ export function JigsawGame({
                 top: offsetY,
                 width: boardW,
                 height: boardH,
-                backgroundImage: `url(${imageSrc})`,
+                backgroundImage: `url(${image.src})`,
                 backgroundSize: `${boardW}px ${boardH}px`
               }}
             />
@@ -278,7 +285,7 @@ export function JigsawGame({
                   "--bg-y": `-${piece.row * pieceH}px`,
                   "--bg-w": `${boardW}px`,
                   "--bg-h": `${boardH}px`,
-                  backgroundImage: `url(${imageSrc})`,
+                  backgroundImage: `url(${image.src})`,
                   backgroundPosition: `var(--bg-x) var(--bg-y)`,
                   backgroundSize: `var(--bg-w) var(--bg-h)`
                 } as CSSProperties}

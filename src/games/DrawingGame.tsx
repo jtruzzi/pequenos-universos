@@ -114,8 +114,6 @@ export function DrawingGame({
         title="Mesa de Dibujo"
         subtitle="Elegí un color y dibuja con el dedo en la hoja"
         onHome={onHome}
-        muted={audio.muted}
-        onToggleMute={audio.toggleMute}
       />
 
       <div className="drawing-toolbar">

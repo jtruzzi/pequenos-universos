@@ -1,15 +1,11 @@
 export function TopBar({
   title,
   subtitle,
-  onHome,
-  muted,
-  onToggleMute
+  onHome
 }: {
   title: string;
   subtitle: string;
   onHome: () => void;
-  muted?: boolean;
-  onToggleMute?: () => void;
 }) {
   return (
     <header className="top-bar">
@@ -20,11 +16,6 @@ export function TopBar({
         <p>{subtitle}</p>
         <h2>{title}</h2>
       </div>
-      {onToggleMute ? (
-        <button className="mute-button" onClick={onToggleMute} aria-label={muted ? "Activar sonido" : "Silenciar"}>
-          <span>{muted ? "🔇" : "🔊"}</span>
-        </button>
-      ) : null}
     </header>
   );
 }

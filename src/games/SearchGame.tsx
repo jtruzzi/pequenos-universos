@@ -306,8 +306,6 @@ export function SearchGame({
         title="Busca y Encuentra"
         subtitle="Toca los dibujitos grandes que aparecen arriba del escenario"
         onHome={onHome}
-        muted={audio.muted}
-        onToggleMute={audio.toggleMute}
       />
 
       <div className="game-layout">

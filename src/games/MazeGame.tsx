@@ -392,8 +392,6 @@ export function MazeGame({
         title="Caminitos Mágicos"
         subtitle="Agarra la pieza y llevala hasta el premio sin tocar los bordes"
         onHome={onHome}
-        muted={audio.muted}
-        onToggleMute={audio.toggleMute}
       />
 
       <div className="game-layout maze-layout">

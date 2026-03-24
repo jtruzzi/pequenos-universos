@@ -113,8 +113,6 @@ export function MemoryGame({
         title="Parejas del Bosque"
         subtitle="Un montón de cartas, iconos gigantes y ronda nueva al terminar"
         onHome={onHome}
-        muted={audio.muted}
-        onToggleMute={audio.toggleMute}
       />
 
       <div className="game-layout">
