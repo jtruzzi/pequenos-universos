@@ -265,6 +265,7 @@ export function MazeGame({
   const pointerIdRef = useRef<number | null>(null);
   const dragOffsetRef = useRef<Point>({ x: 0, y: 0 });
   const roundCountRef = useRef(0);
+  const winTimerRef = useRef<number | null>(null);
   const [mazeIndex, setMazeIndex] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [tokenPoint, setTokenPoint] = useState<Point>(templates[0]!.path[0]!);
@@ -299,6 +300,14 @@ export function MazeGame({
 
     return () => window.clearTimeout(timer);
   }, [flash]);
+
+  useEffect(() => {
+    return () => {
+      if (winTimerRef.current !== null) {
+        window.clearTimeout(winTimerRef.current);
+      }
+    };
+  }, []);
 
   const handlePointerDown = (event: PointerEvent<SVGSVGElement>) => {
     const point = pointFromPointer(event, svgRef.current);
@@ -361,7 +370,7 @@ export function MazeGame({
       pointerIdRef.current = null;
       setFlash("win");
       event.currentTarget.releasePointerCapture(event.pointerId);
-      window.setTimeout(() => {
+      winTimerRef.current = window.setTimeout(() => {
         setMazeIndex((current) => current + 1);
       }, 720);
     }

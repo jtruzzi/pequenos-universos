@@ -1110,22 +1110,14 @@ button {
   animation: miss-flash 520ms ease-out forwards;
 }
 
-.sort-panel,
-.buddy-panel,
-.feeding-panel,
-.search-panel,
-.clean-panel {
+.search-panel {
   display: grid;
   align-content: start;
 }
 
-.sort-stage,
-.buddy-stage,
-.feeding-stage,
-.search-stage,
-.clean-stage {
+.search-stage {
   position: relative;
-  min-height: 60dvh;
+  min-height: 68dvh;
   overflow: hidden;
   border-radius: 34px;
   background:
@@ -1133,255 +1125,6 @@ button {
     linear-gradient(180deg, #fff1c9 0%, #ffd7e4 44%, #9fe4f6 100%);
 }
 
-.sort-stage {
-  min-height: 68dvh;
-}
-
-.buddy-stage {
-  min-height: 68dvh;
-}
-
-.feeding-stage {
-  min-height: 68dvh;
-}
-
-.search-stage,
-.clean-stage {
-  min-height: 68dvh;
-}
-
-.sort-home,
-.sort-piece,
-.buddy-slot,
-.buddy-part,
-.food-piece,
-.friend-card {
-  position: absolute;
-  display: grid;
-  place-items: center;
-}
-
-.sort-home,
-.sort-piece {
-  width: 92px;
-  height: 92px;
-  border-radius: 28px;
-  font-size: 3rem;
-}
-
-.sort-home {
-  background: rgba(255, 255, 255, 0.48);
-  border: 3px dashed rgba(112, 80, 184, 0.42);
-  color: rgba(112, 80, 184, 0.52);
-}
-
-.sort-home.matched {
-  background: rgba(156, 232, 183, 0.62);
-}
-
-.sort-piece {
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 16px 24px rgba(91, 48, 117, 0.14);
-}
-
-.sort-piece.circle {
-  background: linear-gradient(180deg, #ffd0de, #fff2f6);
-}
-
-.sort-piece.square {
-  background: linear-gradient(180deg, #d7ecff, #f4faff);
-}
-
-.sort-piece.triangle {
-  background: linear-gradient(180deg, #e2d5ff, #f6f1ff);
-}
-
-.sort-piece.star {
-  background: linear-gradient(180deg, #ffe29d, #fff7dc);
-}
-
-.sort-piece.hexagon {
-  background: linear-gradient(180deg, #d5f5e3, #f0faf4);
-}
-
-.sort-piece.heart {
-  background: linear-gradient(180deg, #ffd6d6, #fff2f2);
-}
-
-.sort-home.circle {
-  background: rgba(255, 208, 222, 0.3);
-}
-
-.sort-home.square {
-  background: rgba(185, 226, 255, 0.34);
-}
-
-.sort-home.triangle {
-  background: rgba(213, 199, 255, 0.34);
-}
-
-.sort-home.star {
-  background: rgba(255, 228, 157, 0.34);
-}
-
-.sort-piece.circle,
-.sort-home.circle {
-  border-radius: 50%;
-}
-
-.sort-piece.triangle,
-.sort-home.triangle {
-  border-radius: 28px;
-}
-
-.sort-piece.triangle span,
-.sort-home.triangle span {
-  font-size: 4rem;
-}
-
-.sort-piece.matched {
-  pointer-events: none;
-}
-
-.buddy-face {
-  position: absolute;
-  left: 50%;
-  top: 40%;
-  transform: translate(-50%, -50%);
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  filter: drop-shadow(0 16px 22px rgba(112, 80, 184, 0.16));
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-}
-
-.buddy-eyes {
-  display: flex;
-  gap: 28px;
-  margin-top: -8px;
-}
-
-.buddy-eye {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #2b2142;
-}
-
-.buddy-smile {
-  width: 40px;
-  height: 20px;
-  border-bottom: 4px solid #2b2142;
-  border-radius: 0 0 40px 40px;
-}
-
-.buddy-tray {
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 18px;
-  height: 132px;
-  border-radius: 28px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.86));
-  border: 2px solid rgba(255, 255, 255, 0.88);
-  box-shadow: inset 0 10px 24px rgba(255, 255, 255, 0.32);
-}
-
-.buddy-slot,
-.buddy-part {
-  width: 82px;
-  height: 82px;
-  border-radius: 24px;
-  font-size: 2.7rem;
-}
-
-.buddy-slot {
-  background: rgba(255, 255, 255, 0.46);
-  border: 3px dashed rgba(112, 80, 184, 0.34);
-}
-
-.buddy-slot.matched {
-  background: rgba(255, 215, 126, 0.52);
-}
-
-.buddy-slot.crown {
-  border-radius: 50%;
-}
-
-.buddy-part {
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 16px 24px rgba(91, 48, 117, 0.14);
-  z-index: 2;
-}
-
-.friend-card {
-  width: 102px;
-  height: 146px;
-  padding-top: 10px;
-  border-radius: 28px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 2px solid rgba(255, 255, 255, 0.82);
-  gap: 4px;
-  box-shadow: 0 18px 26px rgba(91, 48, 117, 0.1);
-}
-
-.friend-card.fed {
-  background: rgba(173, 235, 189, 0.78);
-}
-
-.feeding-tray {
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 18px;
-  height: 136px;
-  border-radius: 28px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.88));
-  border: 2px solid rgba(255, 255, 255, 0.88);
-  box-shadow: inset 0 10px 24px rgba(255, 255, 255, 0.34);
-}
-
-.friend-request {
-  width: 54px;
-  height: 54px;
-  margin-top: -26px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.92);
-  font-size: 2rem;
-  box-shadow: 0 10px 18px rgba(91, 48, 117, 0.1);
-}
-
-.friend-face {
-  font-size: 2.8rem;
-}
-
-.friend-mouth {
-  width: 58px;
-  height: 42px;
-  margin-top: 2px;
-  border-radius: 999px;
-  background: rgba(255, 239, 245, 0.92);
-  border: 2px dashed rgba(219, 122, 156, 0.42);
-  font-size: 1.35rem;
-}
-
-.food-piece {
-  width: 84px;
-  height: 84px;
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.94);
-  font-size: 2.8rem;
-  box-shadow: 0 16px 24px rgba(91, 48, 117, 0.14);
-  z-index: 2;
-}
-
-.food-piece.matched {
-  pointer-events: none;
-}
 
 .search-headline {
   position: absolute;
@@ -1519,69 +1262,6 @@ button {
   transform: scale(0.88);
 }
 
-.clean-bubbles {
-  position: absolute;
-  top: 34px;
-  right: 42px;
-  display: flex;
-  gap: 12px;
-}
-
-.clean-bubbles span {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.52);
-  box-shadow: inset -8px -10px 14px rgba(255, 255, 255, 0.34);
-}
-
-.clean-friend {
-  position: absolute;
-  left: 50%;
-  top: 48%;
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  transform: translate(-50%, -50%);
-}
-
-.clean-friend span {
-  font-size: 10rem;
-  filter: drop-shadow(0 16px 24px rgba(91, 48, 117, 0.12));
-}
-
-.clean-friend small {
-  display: grid;
-  place-items: center;
-  width: 70px;
-  height: 70px;
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.82);
-  font-size: 2rem;
-}
-
-.dirt-patch {
-  position: absolute;
-  border-radius: 42% 58% 46% 54%;
-  background:
-    radial-gradient(circle at 34% 34%, rgba(255, 255, 255, 0.14), transparent 28%),
-    linear-gradient(180deg, rgba(139, 101, 78, 0.88), rgba(112, 75, 52, 0.94));
-  box-shadow: 0 12px 22px rgba(72, 51, 41, 0.18);
-  transition: opacity 120ms linear;
-}
-
-.dirt-patch.cleaned {
-  pointer-events: none;
-}
-
-.sponge-pointer {
-  position: absolute;
-  z-index: 3;
-  transform: translate(-50%, -50%) rotate(-12deg);
-  font-size: 2.7rem;
-  pointer-events: none;
-  filter: drop-shadow(0 8px 12px rgba(91, 48, 117, 0.15));
-}
 
 .round-chip {
   position: absolute;
@@ -2028,11 +1708,7 @@ button {
     align-items: flex-start;
   }
 
-  .sort-stage,
-  .buddy-stage,
-  .feeding-stage,
-  .search-stage,
-  .clean-stage {
+  .search-stage {
     min-height: 44dvh;
   }
 }
@@ -2150,46 +1826,10 @@ button {
 
 /* --- Micro-interactions --- */
 .search-object:active,
-.memory-tile:active,
-.sort-piece:active,
-.buddy-part:active,
-.food-piece:active {
+.memory-tile:active {
   transform: scale(1.05);
 }
 
-.sort-piece:not(.matched),
-.buddy-part:not(.matched),
-.food-piece:not(.matched) {
-  animation: breathe 2s ease-in-out infinite;
-}
-@keyframes breathe {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 213, 135, 0); }
-  50% { box-shadow: 0 0 12px 4px rgba(255, 213, 135, 0.4); }
-}
-
-/* --- Snap proximity glow --- */
-.sort-home.proximity,
-.buddy-slot.proximity,
-.friend-card.proximity {
-  animation: proximity-pulse 0.6s ease-in-out infinite;
-}
-@keyframes proximity-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(110, 217, 110, 0); }
-  50% { box-shadow: 0 0 16px 6px rgba(110, 217, 110, 0.5); }
-}
-
-/* --- Snap bounce --- */
-.sort-piece.snapping,
-.buddy-part.snapping,
-.food-piece.snapping {
-  transition: left 0.15s ease-out, top 0.15s ease-out;
-  animation: snap-bounce 0.2s ease-out;
-}
-@keyframes snap-bounce {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.15); }
-  100% { transform: scale(1); }
-}
 
 /* --- Game screen entry --- */
 .play-screen {
@@ -2201,10 +1841,6 @@ button {
 }
 
 /* --- Round transition --- */
-.search-stage,
-.clean-stage,
-.sort-stage,
-.buddy-stage,
-.feeding-stage {
+.search-stage {
   transition: opacity 0.2s ease;
 }

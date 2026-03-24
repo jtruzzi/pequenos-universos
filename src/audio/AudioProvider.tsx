@@ -1,4 +1,4 @@
-import { createContext, useCallback, useRef, type ReactNode } from "react";
+import { createContext, useCallback, useEffect, useRef, type ReactNode } from "react";
 import { usePersistentState } from "../hooks/usePersistentState";
 import type { MusicMood, SoundName } from "../types";
 import { startMood, stopAll } from "./music";
@@ -28,20 +28,35 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   const [muted, setMuted] = usePersistentState("pequenos-universos-muted", false);
 
   const ensureContext = useCallback(() => {
-    if (!ctxRef.current) {
-      ctxRef.current = new AudioContext();
-    }
-    if (ctxRef.current.state === "suspended") {
-      ctxRef.current.resume();
+    try {
+      if (!ctxRef.current || ctxRef.current.state === "closed") {
+        ctxRef.current = new AudioContext();
+      }
+      if (ctxRef.current.state === "suspended") {
+        ctxRef.current.resume();
+      }
+    } catch {
+      return null;
     }
     return ctxRef.current;
+  }, []);
+
+  // Pause music when tab is hidden, resume when visible
+  useEffect(() => {
+    const handleVisibility = () => {
+      if (document.hidden && ctxRef.current) {
+        stopAll(ctxRef.current);
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => document.removeEventListener("visibilitychange", handleVisibility);
   }, []);
 
   const play = useCallback(
     (sound: SoundName) => {
       if (muted) return;
       const ctx = ensureContext();
-      soundMap[sound](ctx);
+      if (ctx) soundMap[sound](ctx);
     },
     [muted, ensureContext]
   );
@@ -50,7 +65,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     (mood: MusicMood) => {
       if (muted) return;
       const ctx = ensureContext();
-      startMood(ctx, mood);
+      if (ctx) startMood(ctx, mood);
     },
     [muted, ensureContext]
   );
