@@ -58,6 +58,29 @@ button {
   touch-action: pan-y;
 }
 
+.global-mute {
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(18px, env(safe-area-inset-right));
+  z-index: 200;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  font-size: 2rem;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(8px);
+  transition: transform 0.15s, background 0.15s;
+}
+
+.global-mute:active {
+  transform: scale(0.9);
+  background: rgba(255, 255, 255, 1);
+}
+
 .app-shell:not(.screen-home) {
   touch-action: none;
 }

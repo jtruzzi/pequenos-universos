@@ -70,6 +70,14 @@ function AppContent() {
       <Sky />
       <div className="noise" />
 
+      <button
+        className="global-mute"
+        onClick={audio.toggleMute}
+        aria-label={audio.muted ? "Activar sonido" : "Silenciar"}
+      >
+        {audio.muted ? "🔇" : "🔊"}
+      </button>
+
       {screen === "home" ? (
         <div className="home-scroll">
           <HomeScreen
