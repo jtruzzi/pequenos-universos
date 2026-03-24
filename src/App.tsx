@@ -4,8 +4,6 @@ import { SearchGame } from "./games/SearchGame";
 import { MemoryGame } from "./games/MemoryGame";
 import { DrawingGame } from "./games/DrawingGame";
 import { MazeGame } from "./games/MazeGame";
-import { BuddyGame } from "./games/BuddyGame";
-import { FeedingGame } from "./games/FeedingGame";
 import { usePersistentState } from "./hooks/usePersistentState";
 import { HomeScreen } from "./screens/HomeScreen";
 import type { PlaygroundId, PlaygroundProgress } from "./types";
@@ -92,13 +90,6 @@ function AppContent() {
         <MazeGame familyMode={progress.familyMode} onHome={() => setScreen("home")} />
       ) : null}
 
-      {screen === "buddy" ? (
-        <BuddyGame familyMode={progress.familyMode} onHome={() => setScreen("home")} />
-      ) : null}
-
-      {screen === "feeding" ? (
-        <FeedingGame familyMode={progress.familyMode} onHome={() => setScreen("home")} />
-      ) : null}
     </div>
   );
 }

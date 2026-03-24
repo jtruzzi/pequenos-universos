@@ -3,9 +3,7 @@ export type PlaygroundId =
   | "search"
   | "memory"
   | "drawing"
-  | "maze"
-  | "buddy"
-  | "feeding";
+  | "maze";
 
 export type FamilyMode = "3-5" | "6-8";
 

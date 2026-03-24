@@ -41,26 +41,6 @@ export const playgroundCards: PlaygroundCard[] = [
     colors: ["#ffc388", "#8fdcff"],
     growthNote: "Después puede crecer a llaves, puertas, curvas más finas y recorridos temáticos."
   },
-  {
-    id: "buddy",
-    emoji: "👾",
-    name: "Arma tu Amiguito",
-    strap: "Piezas grandes y caritas",
-    description: "Arrastra ojos, moños y accesorios a su lugar para construir personajes adorables.",
-    age: "ideal desde los 3",
-    colors: ["#ff9dc0", "#9fd7ff"],
-    growthNote: "Después puede crecer a disfraces, estaciones y personajes coleccionables."
-  },
-  {
-    id: "feeding",
-    emoji: "🍎",
-    name: "Dale de Comer",
-    strap: "Arrastrar hacia la boca",
-    description: "Lleva la comida correcta al amigo correcto para practicar precisión y control.",
-    age: "ideal desde los 4",
-    colors: ["#ffd97d", "#ffab84"],
-    growthNote: "Después puede crecer a recetas, pedidos dobles y amigos nuevos."
-  }
 ];
 
 export const starterSymbols = [
