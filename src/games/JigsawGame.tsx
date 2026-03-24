@@ -46,19 +46,13 @@ function createPuzzle(
   const pieces: JigsawPiece[] = [];
 
   const totalPieces = cols * rows;
-  const leftMargin = offsetX;
-  const rightMargin = stageW - offsetX - boardW;
+  const halfCount = Math.ceil(totalPieces / 2);
 
-  // Stack pieces in columns on left and right sides
-  // Split pieces roughly half-and-half between sides
-  const leftCount = Math.ceil(totalPieces / 2);
-  const rightCount = totalPieces - leftCount;
-
-  // Calculate how many fit per column on each side
-  const leftColsAvail = Math.max(1, Math.floor(leftMargin / (pieceW + 4)));
-  const rightColsAvail = Math.max(1, Math.floor(rightMargin / (pieceW + 4)));
-  const leftRowsPerCol = Math.ceil(leftCount / leftColsAvail);
-  const rightRowsPerCol = Math.ceil(rightCount / rightColsAvail);
+  // Pieces on shelves use compressed vertical spacing to fit
+  const leftX = (offsetX - pieceW) / 2;
+  const rightX = offsetX + boardW + (stageW - offsetX - boardW - pieceW) / 2;
+  const leftSpacing = Math.min(pieceH + 2, (stageH - pieceH) / (halfCount - 1 || 1));
+  const rightSpacing = Math.min(pieceH + 2, (stageH - pieceH) / ((totalPieces - halfCount - 1) || 1));
 
   let pieceIndex = 0;
 
@@ -70,26 +64,14 @@ function createPuzzle(
       let x: number;
       let y: number;
 
-      if (pieceIndex < leftCount) {
-        // Place on left side in a neat grid
-        const li = pieceIndex;
-        const lCol = li % leftColsAvail;
-        const lRow = Math.floor(li / leftColsAvail);
-        const ySpacing = Math.min(pieceH + 4, (stageH - 8) / leftRowsPerCol);
-        x = 4 + lCol * (pieceW + 4);
-        y = 4 + lRow * ySpacing;
+      if (pieceIndex < halfCount) {
+        x = Math.max(2, leftX);
+        y = 2 + pieceIndex * leftSpacing;
       } else {
-        // Place on right side in a neat grid
-        const ri = pieceIndex - leftCount;
-        const rCol = ri % rightColsAvail;
-        const rRow = Math.floor(ri / rightColsAvail);
-        const ySpacing = Math.min(pieceH + 4, (stageH - 8) / rightRowsPerCol);
-        x = offsetX + boardW + 4 + rCol * (pieceW + 4);
-        y = 4 + rRow * ySpacing;
+        const ri = pieceIndex - halfCount;
+        x = Math.min(rightX, stageW - pieceW - 2);
+        y = 2 + ri * rightSpacing;
       }
-
-      x = Math.max(4, Math.min(x, stageW - pieceW - 4));
-      y = Math.max(4, Math.min(y, stageH - pieceH - 4));
 
       pieces.push({ id: row * cols + col, col, row, x, y, targetX, targetY, matched: false });
       pieceIndex++;
@@ -132,8 +114,9 @@ export function JigsawGame({
   }, []);
 
   // Board must leave room on sides for pieces
+  // Each side needs at least (boardW/cols) + padding for one column of pieces
   const isLandscape = image.ratio < 1;
-  const maxBoardW = stageSize.w * (isLandscape ? 0.55 : 0.48);
+  const maxBoardW = stageSize.w * (isLandscape ? 0.50 : 0.42);
   const maxBoardH = stageSize.h * 0.92;
   // Pick the smaller constraint
   const boardW = Math.min(maxBoardW, maxBoardH / image.ratio);
