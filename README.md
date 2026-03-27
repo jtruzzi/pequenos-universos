@@ -1,23 +1,31 @@
-# Pequenos Universos
+# Pequeños Universos
 
-Un playground web-first para chicos y chicas, pensado para arrancar simple y crecer con nuevas
-experiencias, edades y familias.
+Un playground web-first de mini juegos para chicos y chicas. Pensado para arrancar simple y crecer con nuevas experiencias, edades y familias.
 
-## Hoy
+## Juegos
 
-- Shell principal con identidad visual propia
-- 3 mini experiencias jugables
-- Progreso persistido en `localStorage`
-- Configuracion PWA para instalarlo en iPhone/iPad
+- **Busca y Encuentra** — Encontrar dibujitos escondidos entre muchos otros
+- **Parejas del Bosque** — Juego de memoria con packs temáticos (animales, comida, vehículos)
+- **Mesa de Dibujo** — Dibujo libre con colores, pinceles y sellos
+- **Caminitos Mágicos** — Guiar una pieza por un sendero sin tocar los bordes
+- **Rompecabezas** — Armar imágenes pieza a pieza con dificultad creciente
 
-## Estructura
+## Features
 
-- `src/App.tsx`: orquestacion principal
-- `src/screens/`: pantallas
-- `src/games/`: mini juegos
-- `src/components/`: piezas compartidas
-- `src/hooks/`: estado persistente
-- `src/data/`: catalogo y contenido base
+- PWA instalable en iPhone/iPad (funciona offline)
+- Audio sintetizado en el navegador (Web Audio API, cero descargas)
+- Celebraciones adaptativas (sparkles, confetti, emoji rain)
+- Música de fondo procedural por juego
+- Touch-optimized para iPad
+- Sin ads, sin tracking, sin cuentas
+
+## Tech Stack
+
+- React 19 + TypeScript
+- Vite 7
+- Web Audio API (sonido sintetizado)
+- CSS animations (sin librerías externas)
+- vite-plugin-pwa (service worker + offline)
 
 ## Desarrollo
 
@@ -26,20 +34,29 @@ npm install
 npm run dev
 ```
 
+Para testear en iPad (misma red WiFi):
+
+```bash
+npm run dev -- --host 0.0.0.0
+```
+
 ## Build
 
 ```bash
 npm run build
 ```
 
-## QA iPad
+## Agregar imágenes al rompecabezas
 
-Para probar rapido el shell en un navegador real local con viewport de iPad 10.2" horizontal:
+1. Crear una imagen de 1024x1536 (portrait, 2:3)
+2. Guardarla en `public/` con prefijo `jigsaw-` (ej: `jigsaw-dinosaurios.jpg`)
+3. Agregar la entrada en `src/games/JigsawGame.tsx` en el array `IMAGES`
+4. Rebuild — el script `scripts/patch-sw.mjs` la incluye automáticamente en el cache offline
 
-```bash
-npm run dev -- --host 127.0.0.1 --port 4173
-npm run qa:ipad
-```
+## Contribuir
 
-Eso abre una sesion de `agent-browser`, fija viewport `1080x810` y guarda una captura en
-`dogfood-output/ipad-browser/home-ipad.png`.
+Issues y PRs bienvenidos. El proyecto está pensado para que cualquier familia pueda forkearlo, agregar sus propias imágenes y juegos, y usarlo con sus hijos.
+
+## Licencia
+
+MIT

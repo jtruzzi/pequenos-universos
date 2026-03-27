@@ -10,7 +10,7 @@ export default defineConfig({
       manifest: {
         name: "Pequenos Universos",
         short_name: "Universos",
-        description: "Un playground de mini juegos y actividades para crecer con tu hija.",
+        description: "Un playground de mini juegos y actividades para aprender jugando.",
         theme_color: "#ffefd7",
         background_color: "#ffefd7",
         display: "standalone",
